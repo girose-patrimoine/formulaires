@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif complémentaire santé collective</title>
+<style>
+  :root {
+    --navy:#1B234A; --gold:#DEAD0F; --green:#2E7D4F; --refgrey:#6B7083;
+    --light-green:#E7F4EC; --light-orange:#FCEBD9; --light-navy:#EEF0F6;
+    --text:#222222; --muted:#5A5A5A; --bg:#FFFFFF; --card-bg:#FFFFFF; --border:#D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#14171f; --card-bg:#1c2030; --text:#e8e8ec; --muted:#a8adba;
+      --light-navy:#232840; --light-green:#17301f; --light-orange:#3a2a17; --border:#34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#14171f; --card-bg:#1c2030; --text:#e8e8ec; --muted:#a8adba;
+    --light-navy:#232840; --light-green:#17301f; --light-orange:#3a2a17; --border:#34394a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background:var(--navy); color:#fff; padding:28px 16px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size:clamp(20px,4vw,28px); }
+  .header .subtitle { color:var(--gold); font-weight:600; font-size:15px; }
+  .container { max-width:980px; margin:0 auto; padding:24px 16px 60px; }
+  h2 { font-size:18px; color:var(--text); margin:36px 0 6px; }
+  .lead { color:var(--muted); font-size:14.5px; margin:0 0 16px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:0 0 12px; }
+  .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px;
+    margin-right:6px; vertical-align:-1px; border:1px solid var(--border); }
+  .legend .l-plus::before { background:var(--light-green); }
+  .legend .l-moins::before { background:var(--light-orange); }
+  .legend .l-eq::before { background:var(--card-bg); }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:640px; font-size:13.5px; table-layout:fixed; }
+  th:nth-child(1), td:nth-child(1) { width:31%; }
+  th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { width:23%; }
+  thead th { background:var(--navy); color:#fff; padding:11px 8px; text-align:center; font-size:13px; }
+  thead th:first-child { text-align:left; }
+  thead th.ref { background:var(--refgrey); }
+  thead th.reco { background:var(--green); }
+  thead th .st { display:block; font-weight:400; font-size:11.5px; opacity:.9; }
+  tbody td, tbody th { padding:8px 8px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background:var(--light-navy); }
+  tbody tr.rub th { background:var(--navy); color:#fff; text-transform:uppercase; font-size:12px; letter-spacing:.5px; }
+  td.plus { background:var(--light-green); }
+  td.moins { background:var(--light-orange); }
+  td.reco-col { border-left:2px solid var(--navy); }
+  td.ref { color:var(--muted); }
+  .sub { display:block; font-weight:400; font-size:11.5px; color:var(--muted); }
+  tr.tot th, tr.tot td, tr.grand th, tr.grand td { font-weight:700; }
+  tr.grand th, tr.grand td { background:var(--light-green); }
+  tr.emp th, tr.emp td { font-size:12.5px; color:var(--muted); font-weight:400; }
+  .footnote { font-size:12px; color:var(--muted); margin-top:8px; }
+  .reco-card { margin:28px 0 8px; border:1.5px solid var(--gold); border-radius:10px; padding:18px 20px;
+    display:flex; gap:16px; align-items:center; background:var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background:var(--green); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color:var(--green); font-weight:700; font-size:12px; letter-spacing:.5px; }
+  .reco-body .formule { font-weight:700; font-size:16px; }
+  .reco-body .insurer { color:var(--muted); font-size:13.5px; }
+  ul.why { padding-left:18px; } ul.why li { margin-bottom:8px; font-size:14.5px; }
+  .sim { border:1px solid var(--border); border-radius:10px; padding:16px; background:var(--card-bg); }
+  .sim .inputs { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; }
+  .sim label { font-size:13.5px; display:flex; flex-direction:column; gap:4px; }
+  .sim input, .sim select { font-size:15px; padding:6px 8px; border:1px solid var(--border); border-radius:6px;
+    background:var(--bg); color:var(--text); width:140px; }
+  .sim .res { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .sim .box { border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+  .sim .box.reco { border:2px solid var(--green); }
+  .sim .box .n { font-size:12.5px; color:var(--muted); }
+  .sim .box .v { font-size:20px; font-weight:700; }
+  .sim .box .d { font-size:12.5px; }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border); text-align:center;
+    font-size:13px; color:var(--muted); }
+  .contact strong { color:var(--text); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Comparatif de votre complémentaire santé collective</h1>
+    <div class="subtitle">Convention collective de l'immobilier (IDCC 1527)</div>
+  </div>
+  <div class="container">
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">HENNER — CCN Immobilier Santé, Niveau 4</div>
+        <div class="insurer">Assuré par APICIL Prévoyance (Lyon) · géré par HENNER</div>
+      </div>
+    </div>
+    <ul class="why">
+      <li><strong>Mieux couvert</strong> : hospitalisation et soins courants aux frais réels chez les médecins OPTAM, chambre particulière aux frais réels, dentaire et optique progressive renforcés.</li>
+      <li><strong>Moins cher</strong> que votre contrat actuel au tarif 2027, pour l'entreprise comme pour les salariés.</li>
+      <li><strong>Conçu pour la convention collective de l'immobilier</strong>, sans délai d'attente.</li>
+    </ul>
+
+    <h2>1. Vos garanties, poste par poste</h2>
+    <p class="lead">Comparaison avec votre contrat actuel, retenu comme référence.</p>
+    <div class="legend"><span class="l-plus">Plus favorable</span><span class="l-eq">Équivalent</span><span class="l-moins">Moins favorable</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Garantie</th>
+          <th class="ref">Alan<span class="st">contrat actuel</span></th>
+          <th>Henner — Niveau 3<span class="st">alternative</span></th>
+          <th class="reco">Henner — Niveau 4<span class="st">recommandé</span></th></tr></thead>
+        <tbody>
+<tr class="rub"><th colspan="4">Hospitalisation</th></tr>
+<tr><th>Honoraires (chirurgien, anesthésiste) — médecin OPTAM</th><td class="ref">500 % BR</td><td class="plus">Frais réels</td><td class="plus reco-col">Frais réels</td></tr>
+<tr><th>Honoraires — médecin non OPTAM</th><td class="ref">200 % BR</td><td class="">200 % BR</td><td class=" reco-col">200 % BR</td></tr>
+<tr><th>Frais de séjour</th><td class="ref">500 % BR</td><td class="plus">Frais réels (conventionné)<br>80 % FR (non conventionné)</td><td class="plus reco-col">Frais réels (conventionné)<br>90 % FR (non conventionné)</td></tr>
+<tr><th>Chambre particulière</th><td class="ref">90 €/jour (30 j/an), puis 35 €</td><td class="plus">3 % PMSS, soit 122,25 €/jour</td><td class="plus reco-col">Frais réels (conventionné)</td></tr>
+<tr><th>Lit d'accompagnant</th><td class="ref">110 €/jour</td><td class="plus">3 % PMSS, soit 122,25 €/jour</td><td class="plus reco-col">Frais réels (conventionné)</td></tr>
+<tr><th>Transport</th><td class="ref">300 % BR</td><td class="moins">250 % BR</td><td class=" reco-col">300 % BR</td></tr>
+<tr><th>Forfait naissance / adoption</th><td class="ref">580 €</td><td class="plus">15 % PMSS, soit 611,25 €</td><td class="plus reco-col">20 % PMSS, soit 815,00 €</td></tr>
+<tr class="rub"><th colspan="4">Soins courants</th></tr>
+<tr><th>Consultations généraliste / spécialiste — OPTAM</th><td class="ref">470 % BR</td><td class="moins">400 % BR</td><td class="plus reco-col">Frais réels</td></tr>
+<tr><th>Consultations — médecin non OPTAM</th><td class="ref">200 % BR</td><td class="">200 % BR</td><td class=" reco-col">200 % BR</td></tr>
+<tr><th>Actes techniques / radiologie — OPTAM</th><td class="ref">350 % / 400 % BR</td><td class="plus">400 % BR</td><td class="plus reco-col">Frais réels</td></tr>
+<tr><th>Auxiliaires médicaux (kiné, infirmier…)</th><td class="ref">410 % BR</td><td class="moins">400 % BR</td><td class="plus reco-col">Frais réels</td></tr>
+<tr><th>Analyses et examens de laboratoire</th><td class="ref">250 % BR</td><td class="plus">400 % BR</td><td class="plus reco-col">Frais réels</td></tr>
+<tr><th>Pharmacie remboursée</th><td class="ref">100 % BR</td><td class="">100 % BR</td><td class=" reco-col">100 % BR</td></tr>
+<tr><th>Matériel médical / appareillage</th><td class="ref">410 % BR</td><td class="moins">400 % BR</td><td class="plus reco-col">500 % BR</td></tr>
+<tr><th>Psychologue (« Mon soutien psy »)</th><td class="ref">100 % BR</td><td class="">100 % BR</td><td class=" reco-col">100 % BR</td></tr>
+<tr class="rub"><th colspan="4">Dentaire</th></tr>
+<tr><th>Soins dentaires</th><td class="ref">270 % BR</td><td class="moins">200 % BR</td><td class="plus reco-col">300 % BR</td></tr>
+<tr><th>Prothèses remboursées (couronnes, bridges)</th><td class="ref">370 % BR (3 actes/an),<br>puis 200 % BR</td><td class="">300 % BR<br>sans limite d'actes</td><td class="plus reco-col">500 % BR<br>sans limite d'actes</td></tr>
+<tr><th>Inlays / onlays</th><td class="ref">470 % BR</td><td class="moins">250 % BR</td><td class="plus reco-col">500 % BR</td></tr>
+<tr><th>Implantologie</th><td class="ref">450 € par implant (cadres : 500 €),<br>1 par an</td><td class="">450 €/an</td><td class="plus reco-col">600 €/an</td></tr>
+<tr><th>Prothèses non remboursées</th><td class="ref">160 € × 3 actes/an</td><td class="moins">Non couvert</td><td class="moins reco-col">Non couvert</td></tr>
+<tr><th>Orthodontie remboursée</th><td class="ref">350 % BR</td><td class="">350 % BR</td><td class="plus reco-col">500 % BR</td></tr>
+<tr><th>Orthodontie non remboursée</th><td class="ref">200 €/semestre</td><td class="moins">150 €/semestre</td><td class="plus reco-col">300 €/semestre</td></tr>
+<tr><th>Parodontologie</th><td class="ref">150 €/an</td><td class="">150 €/an</td><td class="plus reco-col">300 €/an</td></tr>
+<tr class="rub"><th colspan="4">Optique (équipement tous les 2 ans, monture incluse)</th></tr>
+<tr><th>Verres simples + monture</th><td class="ref">420 €</td><td class="">420 €</td><td class=" reco-col">420 €</td></tr>
+<tr><th>Verres complexes + monture</th><td class="ref">600 €</td><td class="">600 €</td><td class="plus reco-col">700 €</td></tr>
+<tr><th>Verres très complexes + monture</th><td class="ref">650 €</td><td class="">650 €</td><td class="plus reco-col">750 €</td></tr>
+<tr><th>Lentilles</th><td class="ref">400 €/an</td><td class="">400 €/an</td><td class="plus reco-col">500 €/an</td></tr>
+<tr><th>Chirurgie réfractive</th><td class="ref">1 000 €/œil/an</td><td class="moins">1 000 €/an</td><td class="moins reco-col">1 000 €/an</td></tr>
+<tr class="rub"><th colspan="4">Aides auditives (par oreille, tous les 4 ans)</th></tr>
+<tr><th>Plus de 20 ans</th><td class="ref">1 700 €</td><td class="moins">400 % BR, soit 1 600 €</td><td class=" reco-col">1 700 €</td></tr>
+<tr><th>Jusqu'à 20 ans</th><td class="ref">1 400 €</td><td class="plus">1 700 €</td><td class="plus reco-col">1 700 €</td></tr>
+<tr class="rub"><th colspan="4">Prévention et bien-être</th></tr>
+<tr><th>Médecines douces, vaccins et médicaments non remboursés</th><td class="ref">Médecines douces 250 €/an (cadres : 400 €)<br>+ pharmacie 150 € + vaccins 150 €</td><td class="moins">Forfait global 200 €/an</td><td class="moins reco-col">Forfait global 250 €/an</td></tr>
+<tr><th>Cures thermales</th><td class="ref">100 % BR + 250 €</td><td class="plus">15 % PMSS, soit 611,25 €</td><td class="plus reco-col">30 % PMSS, soit 1 222,50 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Sécurité sociale incluse, par bénéficiaire, dans la limite des frais réels. BR : base de remboursement. OPTAM : médecins maîtrisant leurs dépassements d'honoraires. % PMSS convertis avec le PMSS 2027 (4 075 €). Alan : formule non-cadres sauf mention, hors option facultative.</p>
+
+    <h2>2. Cotisations par bénéficiaire</h2>
+    <p class="lead">Henner : un tarif par adulte (salarié ou conjoint) et par enfant, identique pour les cadres et les non-cadres, gratuit à partir du 3<sup>e</sup> enfant. Tarifs en % du plafond mensuel de la Sécurité sociale (PMSS), toutes taxes comprises, par mois, avec leur valeur 2027.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Par mois</th><th class="ref">Alan 2027</th><th>Henner — Niveau 3</th><th class="reco">Henner — Niveau 4</th></tr></thead>
+        <tbody>
+          <tr><th>Adulte (salarié ou conjoint)</th><td class="ref">Non-cadres : 112,10 €<span class="sub">Cadres : 135,00 € seul ou 303,40 € en famille</span></td>
+            <td>81,50 €<span class="sub">2,00 % PMSS</span></td><td class="reco-col"><strong>100,65 €</strong><span class="sub">2,47 % PMSS</span></td></tr>
+          <tr><th>Enfant</th><td class="ref">Non-cadres : 56,00 €<span class="sub">Cadres : inclus dans le forfait famille</span></td>
+            <td>43,20 €<span class="sub">1,06 % PMSS</span></td><td class="reco-col"><strong>55,01 €</strong><span class="sub">1,35 % PMSS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Coût annuel pour l'entreprise</h2>
+    <p class="lead">Sur la base des effectifs déclarés. Montants Henner repris des devis (tarifs 2027).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Collège</th><th class="ref">Alan 2027</th><th>Henner — Niveau 3</th><th class="reco">Henner — Niveau 4</th></tr></thead>
+        <tbody>
+<tr><th>Agence — Non-cadres<span class="sub">14 adulte(s), 8 enfant(s)</span></th><td class="ref">24 209 €</td><td>17 839 €</td><td class="reco-col">22 191 €</td></tr>
+<tr><th>Agence — Cadres<span class="sub">2 adulte(s), 2 enfant(s)</span></th><td class="ref">3 641 €</td><td>2 993 €</td><td class="reco-col">3 736 €</td></tr>
+<tr class="tot"><th>Total Agence / an</th><td class="ref">27 850 €</td><td>20 832 €<span class="sub">-25,2 %</span></td><td class="reco-col">25 927 €<span class="sub">-6,9 %</span></td></tr>
+<tr class="emp"><th>dont part entreprise (55 %)</th><td class="ref">15 317 €</td><td>11 458 €</td><td class="reco-col">14 260 €</td></tr>
+<tr><th>Régie — Non-cadres<span class="sub">5 adulte(s), 1 enfant(s)</span></th><td class="ref">7 398 €</td><td>5 408 €</td><td class="reco-col">6 699 €</td></tr>
+<tr><th>Régie — Cadres<span class="sub">2 adulte(s), 2 enfant(s)</span></th><td class="ref">3 641 €</td><td>2 993 €</td><td class="reco-col">3 736 €</td></tr>
+<tr class="tot"><th>Total Régie / an</th><td class="ref">11 039 €</td><td>8 401 €<span class="sub">-23,9 %</span></td><td class="reco-col">10 435 €<span class="sub">-5,5 %</span></td></tr>
+<tr class="emp"><th>dont part entreprise (55 %)</th><td class="ref">6 071 €</td><td>4 621 €</td><td class="reco-col">5 740 €</td></tr>
+<tr class="grand"><th>Total des deux sociétés / an</th><td class="ref">38 888 €</td><td>29 233 €</td><td class="reco-col">36 362 €</td></tr>
+<tr class="emp"><th>dont part entreprise (55 %)</th><td class="ref">21 389 €</td><td>16 079 €</td><td class="reco-col">20 000 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Alan 2027 hors option facultative. Le coût réel dépendra de la composition familiale constatée à l'affiliation ; les tarifs unitaires, eux, ne changent pas.</p>
+
+    <h2>4. Simulez le coût d'un foyer</h2>
+    <p class="lead">Cotisation mensuelle totale d'un salarié et de ses ayants droit (part entreprise et part salarié).</p>
+    <div class="sim">
+      <div class="inputs">
+        <label>Collège<select id="col"><option value="nc">Non-cadre</option><option value="c">Cadre</option></select></label>
+        <label>Conjoint couvert<select id="cj"><option value="0">Non</option><option value="1">Oui</option></select></label>
+        <label>Enfants<input id="enf" type="number" min="0" max="10" value="0"></label>
+      </div>
+      <div class="res">
+        <div class="box"><div class="n">Alan 2027</div><div class="v" id="r0">–</div><div class="d" id="d0">&nbsp;</div></div>
+        <div class="box"><div class="n">Henner — Niveau 3</div><div class="v" id="r3">–</div><div class="d" id="d3">&nbsp;</div></div>
+        <div class="box reco"><div class="n">Henner — Niveau 4</div><div class="v" id="r4">–</div><div class="d" id="d4">&nbsp;</div></div>
+      </div>
+      <p class="footnote" id="emp">&nbsp;</p>
+    </div>
+
+    <div class="contact">
+      La fiche d'information et de conseil, les devis et les documents contractuels vous ont été transmis par e-mail.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+<script>
+(function(){
+  var T = { a3:81.50, e3:43.20, a4:100.65, e4:55.01,
+            ncA:112.1, ncE:56.0,
+            cI:135.0, cF:303.4 };
+  function f(x){ return x.toLocaleString('fr-FR',{minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
+  function calc(){
+    var col = document.getElementById('col').value;
+    var cj = parseInt(document.getElementById('cj').value,10);
+    var n = Math.max(0, Math.min(10, parseInt(document.getElementById('enf').value,10) || 0));
+    var alan = col === 'nc' ? T.ncA*(1+cj) + T.ncE*n : ((cj+n) > 0 ? T.cF : T.cI);
+    var payE = Math.min(n, 2);
+    var h3 = T.a3*(1+cj) + T.e3*payE, h4 = T.a4*(1+cj) + T.e4*payE;
+    document.getElementById('r0').textContent = f(alan);
+    document.getElementById('r3').textContent = f(h3);
+    document.getElementById('r4').textContent = f(h4);
+    function d(h){ var v=(h/alan-1)*100; return (v>0?'+':'') + v.toFixed(1).replace('.',',') + ' % vs Alan'; }
+    document.getElementById('d0').innerHTML = 'par mois';
+    document.getElementById('d3').textContent = d(h3);
+    document.getElementById('d4').textContent = d(h4);
+    document.getElementById('emp').textContent = 'Niveau 4 : ' + f(h4*0.55) + ' à la charge de l\'entreprise et ' + f(h4*0.45) + ' à la charge du salarié par mois.' + (n > 2 ? ' Henner : gratuité à partir du 3e enfant.' : '');
+  }
+  ['col','cj','enf'].forEach(function(id){ document.getElementById(id).addEventListener('input', calc); document.getElementById(id).addEventListener('change', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
