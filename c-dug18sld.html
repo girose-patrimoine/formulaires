@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif assurance habitation</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+    --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; margin-bottom:10px; }
+  .header .client { font-weight:700; font-size:17px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:640px; margin:0 auto 28px; font-size:14.5px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:560px; font-size:14px; table-layout:fixed; }
+  th:nth-child(1), td:nth-child(1) { width: 32%; }
+  th:nth-child(2), td:nth-child(2) { width: 34.00%; }
+  th:nth-child(3), td:nth-child(3) { width: 34.00%; }
+
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.reco { background: var(--green); }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.reco-col { border-left:2px solid var(--navy); }
+  .price { font-weight:700; color: var(--navy); }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; color: var(--text); font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  .why h2 { font-size:16px; margin-bottom:10px; }
+  .why ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .docs h2 { font-size:16px; margin-bottom:10px; }
+  .docs ul { padding-left:18px; margin:0 0 16px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  :root[data-theme="dark"] .docs a { color: var(--gold); }
+  @media (max-width: 600px) { table { min-width:0; font-size:12.5px; } thead th { font-size:12px; padding:10px 6px; } tbody td, tbody th { padding:8px 6px; overflow-wrap:anywhere; } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Comparatif de votre assurance habitation</h1>
+    <div class="subtitle">Assurance Habitation</div>
+  </div>
+  <div class="container">
+    <p class="lead">Deux configurations de la formule Exclusive du contrat Habitation Résidence principale ont été établies auprès d'Apivia Courtage, pour un risque porté par Arkéa Assurances. Elles reposent sur les mêmes déclarations et le même capital mobilier (36&nbsp;000&nbsp;€) et ne diffèrent que par la franchise appliquée en cas de sinistre.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Garantie</th><th class="">Apivia Exclusive<br><span style="font-weight:400;">Franchise 150&nbsp;€</span></th>
+<th class="reco">Apivia Exclusive<br><span style="font-weight:400;">Sans franchise</span></th></tr></thead>
+        <tbody>
+          <tr class="diff"><th>Cotisation TTC annuelle / mensuelle</th><td class="">242,79&nbsp;€/an<br/>20,23&nbsp;€/mois</td><td class="reco-col">271,87&nbsp;€/an<br/>22,65&nbsp;€/mois</td></tr>
+<tr class="diff"><th>Franchise par sinistre</th><td class="">150&nbsp;€<br/>(380&nbsp;€ en forces de la nature)</td><td class="reco-col">Aucune</td></tr>
+<tr><th>Frais de dossier du courtier</th><td class="">0&nbsp;€</td><td class="reco-col">0&nbsp;€</td></tr>
+<tr><th>Assureur</th><td class="">Arkéa Assurances</td><td class="reco-col">Arkéa Assurances</td></tr>
+<tr><th>Capital mobilier assuré</th><td class="">36&nbsp;000&nbsp;€</td><td class="reco-col">36&nbsp;000&nbsp;€</td></tr>
+<tr><th>Indemnisation du mobilier</th><td class="">Valeur à neuf sans vétusté (sur factures sous 2&nbsp;ans)</td><td class="reco-col">Valeur à neuf sans vétusté (sur factures sous 2&nbsp;ans)</td></tr>
+<tr><th>Responsabilité envers le propriétaire (risques locatifs)</th><td class="">Incendie, explosion : 30&nbsp;000&nbsp;000&nbsp;€<br/>Dégâts des eaux : 160&nbsp;000&nbsp;€</td><td class="reco-col">Incendie, explosion : 30&nbsp;000&nbsp;000&nbsp;€<br/>Dégâts des eaux : 160&nbsp;000&nbsp;€</td></tr>
+<tr><th>Responsabilité civile vie privée</th><td class="">Corporels 20&nbsp;000&nbsp;000&nbsp;€<br/>Matériels 1&nbsp;200&nbsp;000&nbsp;€</td><td class="reco-col">Corporels 20&nbsp;000&nbsp;000&nbsp;€<br/>Matériels 1&nbsp;200&nbsp;000&nbsp;€</td></tr>
+<tr><th>Incendie, dégâts des eaux, bris de glace</th><td class="">Inclus</td><td class="reco-col">Inclus</td></tr>
+<tr><th>Vol et vandalisme</th><td class="">Inclus (vandalisme : 5&nbsp;000&nbsp;€)</td><td class="reco-col">Inclus (vandalisme : 5&nbsp;000&nbsp;€)</td></tr>
+<tr><th>Accidents électriques (appareils, contenu du congélateur)</th><td class="">Inclus</td><td class="reco-col">Inclus</td></tr>
+<tr><th>Forces de la nature, catastrophes naturelles et technologiques</th><td class="">Inclus (catastrophes naturelles : franchise légale de 380&nbsp;€)</td><td class="reco-col">Inclus (catastrophes naturelles : franchise légale de 380&nbsp;€)</td></tr>
+<tr><th>Défense recours, assistance, déménagement</th><td class="">Inclus</td><td class="reco-col">Inclus</td></tr>
+<tr><th>Remplacement à neuf électroménager, audiovisuel, informatique</th><td class="">Option non retenue</td><td class="reco-col">Option non retenue</td></tr>
+<tr><th>Objets précieux</th><td class="">Non souscrits (aucun déclaré)</td><td class="reco-col">Non souscrits (aucun déclaré)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Les lignes surlignées en vert correspondent aux seules différences entre les deux propositions. Plafonds, franchises et exclusions détaillés dans les Conditions Générales réf. API MRH CGE 06-0124. Première échéance majorée de la contribution attentats (6,50&nbsp;€).</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">Apivia Courtage (Arkéa Assurances) — Habitation, formule Exclusive sans franchise</div>
+        <div class="price-line">271,87&nbsp;€ TTC/an — ou 22,65&nbsp;€ TTC/mois</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi cette formule</h2>
+      <ul>
+        <li>Aucune franchise : en cas de sinistre garanti, rien ne reste à votre charge (hors franchise légale des catastrophes naturelles), y compris pour les dommages causés au logement dont vous répondez envers son propriétaire.</li>
+<li>L'écart n'est que de 29,08&nbsp;€ par an, soit 2,42&nbsp;€ par mois : sur la durée prévue de votre hébergement, le supplément est d'environ 5&nbsp;€, alors qu'un seul petit sinistre (vitre cassée, fuite) vous coûterait 150&nbsp;€ avec l'autre configuration.</li>
+<li>Toutes les autres garanties sont strictement identiques entre les deux propositions.</li>
+<li>La formule Exclusive indemnise votre mobilier en valeur à neuf, sans vétusté : un point important puisque l'ensemble de vos meubles et affaires se trouvera dans ce logement. Le capital de 36&nbsp;000&nbsp;€ couvre largement votre estimation de 21&nbsp;000&nbsp;€.</li>
+      </ul>
+    </div>
+
+    <div class="why"><h2>Points d'attention</h2><ul><li><b>Durée</b> : le contrat est annuel, mais vous pourrez le résilier dès votre déménagement dans votre maison (art. L.113-16 du Code des assurances). La résiliation prend effet un mois après sa notification et la cotisation de la période non couverte vous est remboursée.</li>
+<li><b>Protection contre le vol</b> : quelle que soit la durée de votre absence, les portes doivent être verrouillées et les fenêtres fermées. Pour une absence de plus de 24 heures, les moyens de protection existants (volets, persiennes) doivent être utilisés, faute de quoi le vol ne serait pas indemnisé. Ce point est d'autant plus important en rez-de-chaussée.</li>
+<li><b>Changement de situation</b> : tout changement concernant le logement ou votre situation d'occupant doit nous être signalé.</li></ul></div>
+    <div class="docs"><h2>Pour consulter le détail</h2><ul><li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Habitation_Apivia_MRH_Arkea.pdf">IPID Apivia Habitation (Arkéa Assurances)</a></li>
+<li><a href="https://girose-patrimoine.github.io/formulaires/CG_Habitation_Apivia_MRH_CGE_06-0124.pdf">Conditions générales Apivia Habitation</a></li>
+<li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li></ul></div>
+    <div class="contact">
+      La fiche d'information et de conseil complète vous a été transmise en pièce jointe.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
