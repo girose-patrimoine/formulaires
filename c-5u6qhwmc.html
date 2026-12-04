@@ -39,8 +39,8 @@
   .box100 li { margin-bottom:4px; }
   .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
   table { width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; min-width:600px; }
-  table th:nth-child(1), table td:nth-child(1) { width:31%; }
-  table th:nth-child(n+2), table td:nth-child(n+2) { width:23%; }
+  table th:nth-child(1), table td:nth-child(1) { width:40%; }
+  table th:nth-child(n+2), table td:nth-child(n+2) { width:30%; }
   thead th { background: var(--navy); color:#fff; padding:12px 8px; text-align:center; font-size:13.5px; vertical-align:top; }
   thead th:first-child { text-align:left; }
   thead th small { display:block; font-weight:400; color:#d6d9e4; margin-top:2px; }
@@ -59,26 +59,23 @@
   .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
   @media (max-width: 600px) {
     table { font-size:12px; min-width:0; }
-    table th:nth-child(1), table td:nth-child(1) { width:28%; }
-    table th:nth-child(n+2), table td:nth-child(n+2) { width:24%; }
+    table th:nth-child(1), table td:nth-child(1) { width:38%; }
+    table th:nth-child(n+2), table td:nth-child(n+2) { width:31%; }
     .container { padding:20px 12px 48px; }
     thead th { font-size:12px; padding:10px 5px; }
     tbody td, tbody th { padding:8px 5px; overflow-wrap:break-word; hyphens:auto; }
     .price { font-size:14px; }
   }
-  .renfort { margin:32px 0 8px; border:1.5px solid var(--navy); border-radius:10px; overflow:hidden; background: var(--card-bg); }
-  .renfort-head { background: var(--navy); color:#fff; padding:14px 18px; }
-  .renfort-head h2 { margin:0; font-size:16px; }
-  .renfort-head p { margin:4px 0 0; font-size:13.5px; color:#d6d9e4; }
-  .renfort-head b { color: var(--gold); }
-  .renfort-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:12px; padding:16px; }
-  .perk { border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:6px; padding:12px 14px; background: var(--bg); }
-  .perk .amount { font-weight:700; color: var(--green); font-size:17px; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .perk .amount { color:#7FD19B; } }
-  :root[data-theme="dark"] .perk .amount { color:#7FD19B; }
-  .perk .label { font-weight:700; font-size:14.5px; margin:2px 0 4px; }
-  .perk p { margin:0; font-size:13.5px; color: var(--muted); }
-  .renfort-foot { margin:0; padding:0 16px 16px; font-size:14px; }
+  thead th.reco { background: var(--green); }
+  .reco-card { margin:32px 0 8px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reco-body .price-line { color: var(--gold); } }
+  :root[data-theme="dark"] .reco-body .price-line { color: var(--gold); }
   .why h2, .docs h2 { font-size:16px; margin:28px 0 10px; }
   .why ul, .docs ul { padding-left:18px; margin:0 0 16px; }
   .why li { margin-bottom:8px; font-size:14.5px; }
@@ -99,97 +96,100 @@
     <div class="subtitle">APRIL Santé Mix Proximité – adulte seul – effet au 7 janvier 2027</div>
   </div>
   <div class="container">
-    <p class="lead">Trois formules du même contrat, géré par APRIL Santé Prévoyance et assuré par QUATREM (groupe Malakoff Humanis). Elles se distinguent par le niveau des modules Hospitalisation (H) et Frais de santé (FDS) et par l'ajout éventuel du Renfort Senior.</p>
+    <p class="lead">Deux formules du même contrat, géré par APRIL Santé Prévoyance et assuré par QUATREM (groupe Malakoff Humanis). Elles ont le même niveau 3 en Hospitalisation (H) et diffèrent par le niveau du module Frais de santé (FDS), qui détermine les remboursements en soins courants, dentaire, optique et médecines douces.</p>
 
     <div class="box100">
       <h2>Contrats responsables : le 100 % Santé sans reste à charge</h2>
-      <p>Les trois formules sont des contrats responsables. Elles remboursent intégralement les équipements du panier <b>100 % Santé</b>, dans la limite des prix fixés par la réglementation :</p>
+      <p>Les deux formules sont des contrats responsables. Elles remboursent intégralement les équipements du panier <b>100 % Santé</b>, dans la limite des prix fixés par la réglementation :</p>
       <ul>
         <li><b>Optique</b> : lunettes de classe A (monture et verres, amincis et traités anti-reflet et anti-rayures) ;</li>
         <li><b>Dentaire</b> : couronnes céramique sur les dents visibles, couronnes métalliques, bridges et prothèses amovibles du panier 100 % Santé ;</li>
         <li><b>Audition</b> : aides auditives de classe I, garanties 4 ans.</li>
       </ul>
-      <p>Les équipements hors panier, comme les montures de marque, les appareils auditifs de classe II ou les implants, laissent un reste à charge important. La différence entre les formules se fait donc surtout sur les autres garanties : hospitalisation, soins courants, dentaire hors panier, médecines douces et forfaits complémentaires.</p>
+      <p>Les équipements hors panier, comme les montures de marque, les appareils auditifs de classe II ou les implants, laissent un reste à charge important. La différence entre les formules se fait donc surtout sur les autres garanties.</p>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead><tr>
           <th>Garantie</th>
-          <th>H3 / FDS2<small>sans renfort</small></th>
-          <th>H3 / FDS2<small>+ Renfort Senior</small></th>
-          <th>H2 / FDS3<small>sans renfort</small></th>
+          <th class="reco">H3 / FDS2<small>recommandée</small></th>
+          <th>H3 / FDS3<small>garanties renforcées</small></th>
         </tr></thead>
         <tbody>
-<tr class="section"><th colspan="4">COTISATION</th></tr>
-<tr class="diff"><th>Cotisation mensuelle TTC<br><small style="font-weight:400">association APRIL comprise (0,80 €)</small></th><td><span class="price">75,23 €</span></td><td><span class="price">82,11 €</span></td><td><span class="price">87,08 €</span></td></tr>
-<tr class="diff"><th>Soit par an</th><td>902,76 €</td><td>985,32 €</td><td>1 044,96 €</td></tr>
-<tr><th>Frais de dossier (une seule fois)</th><td>20 €</td><td>20 €</td><td>20 €</td></tr>
-<tr><th>Évolution contractuelle</th><td colspan="3">+ 2,5 % au 1<sup>er</sup> janvier, plus l'évolution de la consommation médicale</td></tr>
+<tr class="section"><th colspan="3">COTISATION</th></tr>
+<tr class="diff"><th>Cotisation mensuelle TTC<br><small style="font-weight:400">association APRIL comprise (0,80 €)</small></th><td><span class="price">75,23 €</span></td><td><span class="price">88,66 €</span></td></tr>
+<tr class="diff"><th>Soit par an</th><td>902,76 €</td><td>1 063,92 €</td></tr>
+<tr><th>Frais de dossier (une seule fois)</th><td>20 €</td><td>20 €</td></tr>
+<tr><th>Évolution contractuelle</th><td colspan="2">+ 2,5 % au 1<sup>er</sup> janvier, plus l'évolution de la consommation médicale</td></tr>
 
-<tr class="section"><th colspan="4">HOSPITALISATION</th></tr>
-<tr><th>Frais de séjour, forfait journalier</th><td>Frais réels</td><td>Frais réels</td><td>Frais réels</td></tr>
-<tr class="diff"><th>Honoraires – médecin OPTAM</th><td><span class="best">150 %</span></td><td><span class="best">150 %</span></td><td>125 %</td></tr>
-<tr class="diff"><th>Honoraires – médecin non OPTAM</th><td><span class="best">125 %</span></td><td><span class="best">125 %</span></td><td>100 %</td></tr>
-<tr class="diff"><th>Chambre particulière</th><td><span class="best">55 €/jour</span></td><td><span class="best">55 €/jour</span></td><td>40 €/jour</td></tr>
-<tr class="diff"><th>Frais d'accompagnant</th><td><span class="best">25 €/jour</span></td><td><span class="best">25 €/jour</span></td><td>20 €/jour</td></tr>
-<tr class="diff"><th>Chambre particulière en soins de suite et réadaptation (30 jours max)</th><td><span class="best">55 €/jour</span></td><td><span class="best">55 €/jour</span></td><td>40 €/jour</td></tr>
-<tr class="diff"><th>Forfait confort (TV, téléphone)</th><td><span class="best">25 €/an</span></td><td><span class="best">25 €/an</span></td><td>20 €/an</td></tr>
+<tr class="section"><th colspan="3">HOSPITALISATION</th></tr>
+<tr><th>Frais de séjour, forfait journalier</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr><th>Honoraires – médecin OPTAM</th><td>150 %</td><td>150 %</td></tr>
+<tr><th>Honoraires – médecin non OPTAM</th><td>125 %</td><td>125 %</td></tr>
+<tr><th>Chambre particulière</th><td>55 €/jour</td><td>55 €/jour</td></tr>
+<tr><th>Frais d'accompagnant</th><td>25 €/jour</td><td>25 €/jour</td></tr>
+<tr><th>Chambre particulière en soins de suite et réadaptation (30 jours max)</th><td>55 €/jour</td><td>55 €/jour</td></tr>
+<tr><th>Forfait confort (TV, téléphone)</th><td>25 €/an</td><td>25 €/an</td></tr>
 
-<tr class="section"><th colspan="4">SOINS COURANTS</th></tr>
-<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin OPTAM</th><td>125 %</td><td>125 %</td><td><span class="best">150 %</span></td></tr>
-<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin non OPTAM</th><td>100 %</td><td>100 %</td><td><span class="best">125 %</span></td></tr>
-<tr class="diff"><th>Auxiliaires médicaux, analyses, matériel médical</th><td>100 %</td><td>100 %</td><td><span class="best">125 %</span></td></tr>
-<tr><th>Médicaments remboursés, transport</th><td>100 %</td><td>100 %</td><td>100 %</td></tr>
-<tr><th>Psychologues (Mon soutien psy)</th><td>100 %</td><td>100 %</td><td>100 %</td></tr>
+<tr class="section"><th colspan="3">SOINS COURANTS</th></tr>
+<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin OPTAM</th><td>125 %</td><td><span class="best">150 %</span></td></tr>
+<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin non OPTAM</th><td>100 %</td><td><span class="best">125 %</span></td></tr>
+<tr class="diff"><th>Auxiliaires médicaux, analyses, matériel médical</th><td>100 %</td><td><span class="best">125 %</span></td></tr>
+<tr><th>Médicaments remboursés, transport</th><td>100 %</td><td>100 %</td></tr>
+<tr><th>Psychologues (Mon soutien psy)</th><td>100 %</td><td>100 %</td></tr>
 
-<tr class="section"><th colspan="4">DENTAIRE</th></tr>
-<tr><th>Soins et prothèses 100 % Santé</th><td>Frais réels</td><td>Frais réels</td><td>Frais réels</td></tr>
-<tr class="diff"><th>Soins dentaires</th><td>125 %</td><td>125 %</td><td><span class="best">150 %</span></td></tr>
-<tr class="diff"><th>Prothèses hors 100 % Santé</th><td>150 %</td><td>150 %</td><td><span class="best">200 %</span></td></tr>
-<tr class="diff"><th>Plafond annuel des remboursements dentaires</th><td><span class="best">Aucun plafond</span></td><td><span class="best">Aucun plafond</span></td><td>1 400 €/an<small>au-delà : 100 %</small></td></tr>
-<tr class="diff"><th>Implants, parodontologie, prothèses non remboursées</th><td>–</td><td><span class="best">150 €/an</span></td><td>–</td></tr>
-<tr><th>Orthodontie remboursée</th><td>100 %</td><td>100 %</td><td>100 %</td></tr>
+<tr class="section"><th colspan="3">DENTAIRE</th></tr>
+<tr><th>Soins et prothèses 100 % Santé</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr class="diff"><th>Soins dentaires</th><td>125 %</td><td><span class="best">150 %</span></td></tr>
+<tr class="diff"><th>Prothèses hors 100 % Santé</th><td>150 %</td><td><span class="best">200 %</span></td></tr>
+<tr class="diff"><th>Plafond annuel des remboursements dentaires</th><td><span class="best">Aucun plafond</span></td><td>1 400 €/an<small>au-delà : 100 %</small></td></tr>
+<tr><th>Implants, parodontologie, prothèses non remboursées</th><td>–</td><td>–</td></tr>
+<tr><th>Orthodontie remboursée</th><td>100 %</td><td>100 %</td></tr>
 
-<tr class="section"><th colspan="4">MÉDECINES DOUCES ET FORFAITS COMPLÉMENTAIRES</th></tr>
-<tr class="diff"><th>Médecines douces<br><small style="font-weight:400">ostéopathe, chiropracteur, acupuncteur, diététicien, sophrologue, psychologue…</small></th><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td><span class="best">60 €/an</span><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td></tr>
-<tr class="diff"><th>Médicaments et vaccins prescrits non remboursés<br><small style="font-weight:400">dont sevrage tabagique, traitements antipaludéens, compléments alimentaires prescrits</small></th><td>–</td><td><span class="best">40 €/an</span></td><td>–</td></tr>
-<tr class="diff"><th>Cure thermale : soins remboursés</th><td>–</td><td><span class="best">100 %</span></td><td>–</td></tr>
-<tr class="diff"><th>Cure thermale : frais d'hébergement et de transport</th><td>–</td><td><span class="best">150 €/an</span></td><td>–</td></tr>
-<tr class="diff"><th>Lentilles acceptées par la Sécurité sociale</th><td>100 % + 20 €/an</td><td>100 % + 20 €/an</td><td><span class="best">100 % + 70 €/an</span></td></tr>
-<tr class="diff"><th>Lentilles refusées par la Sécurité sociale</th><td>50 €/an</td><td>50 €/an</td><td><span class="best">100 €/an</span></td></tr>
-<tr class="diff"><th>Chirurgie réfractive de l'œil (laser)</th><td>100 €</td><td>100 €</td><td><span class="best">150 €</span></td></tr>
+<tr class="section"><th colspan="3">MÉDECINES DOUCES ET FORFAITS</th></tr>
+<tr class="diff"><th>Médecines douces<br><small style="font-weight:400">ostéopathe, chiropracteur, acupuncteur, diététicien, sophrologue, psychologue…</small></th><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td><span class="best">60 €/an</span><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td></tr>
+<tr class="diff"><th>Lentilles acceptées par la Sécurité sociale</th><td>100 % + 20 €/an</td><td><span class="best">100 % + 70 €/an</span></td></tr>
+<tr class="diff"><th>Lentilles refusées par la Sécurité sociale</th><td>50 €/an</td><td><span class="best">100 €/an</span></td></tr>
+<tr class="diff"><th>Chirurgie réfractive de l'œil (laser)</th><td>100 €</td><td><span class="best">150 €</span></td></tr>
+<tr><th>Médicaments et vaccins prescrits non remboursés</th><td>–</td><td>–</td></tr>
+<tr><th>Cure thermale</th><td>–</td><td>–</td></tr>
 
-<tr class="section"><th colspan="4">OPTIQUE ET AUDITION HORS 100 % SANTÉ</th></tr>
-<tr><th>Lunettes et aides auditives 100 % Santé</th><td>Frais réels</td><td>Frais réels</td><td>Frais réels</td></tr>
-<tr class="diff"><th>Lunettes classe B, verres simples<br><small style="font-weight:400">1 équipement tous les 2 ans</small></th><td>100 €<small>150 € dès la 3<sup>e</sup> année, 200 € dès la 5<sup>e</sup></small></td><td>100 €<small>150 € dès la 3<sup>e</sup> année, 200 € dès la 5<sup>e</sup></small></td><td><span class="best">150 €</span><small>200 € dès la 3<sup>e</sup> année, 250 € dès la 5<sup>e</sup></small></td></tr>
-<tr class="diff"><th>Lunettes classe B, verres progressifs ou complexes</th><td>200 €<small>250 € dès la 3<sup>e</sup> année, 300 € dès la 5<sup>e</sup></small></td><td>200 €<small>250 € dès la 3<sup>e</sup> année, 300 € dès la 5<sup>e</sup></small></td><td><span class="best">275 €</span><small>325 € dès la 3<sup>e</sup> année, 375 € dès la 5<sup>e</sup></small></td></tr>
-<tr class="diff"><th>Aides auditives classe II, par oreille<br><small style="font-weight:400">1 équipement tous les 4 ans</small></th><td>100 %</td><td><span class="best">100 % + 150 €</span><small>+ 200 € dès la 3<sup>e</sup> année, + 250 € dès la 5<sup>e</sup></small></td><td>100 %</td></tr>
+<tr class="section"><th colspan="3">OPTIQUE ET AUDITION HORS 100 % SANTÉ</th></tr>
+<tr><th>Lunettes et aides auditives 100 % Santé</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr class="diff"><th>Lunettes classe B, verres simples<br><small style="font-weight:400">1 équipement tous les 2 ans</small></th><td>100 €<small>150 € dès la 3<sup>e</sup> année, 200 € dès la 5<sup>e</sup></small></td><td><span class="best">150 €</span><small>200 € dès la 3<sup>e</sup> année, 250 € dès la 5<sup>e</sup></small></td></tr>
+<tr class="diff"><th>Lunettes classe B, verres progressifs ou complexes</th><td>200 €<small>250 € dès la 3<sup>e</sup> année, 300 € dès la 5<sup>e</sup></small></td><td><span class="best">275 €</span><small>325 € dès la 3<sup>e</sup> année, 375 € dès la 5<sup>e</sup></small></td></tr>
+<tr><th>Aides auditives classe II, par oreille<br><small style="font-weight:400">1 équipement tous les 4 ans</small></th><td>100 %</td><td>100 %</td></tr>
         </tbody>
       </table>
     </div>
     <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Forfaits par an et par assuré, sauf mention contraire. Les lignes surlignées en vert correspondent aux différences entre les formules ; en gras vert, la meilleure garantie de la ligne. Détail, limites et exclusions dans les conditions générales.</p>
 
-    <div class="renfort">
-      <div class="renfort-head">
-        <h2>Ce qu'apporte le Renfort Senior</h2>
-        <p>Option ajoutée à la formule H3 / FDS2 : <b>+ 6,88 €/mois, soit 82,56 €/an</b>. Toutes les autres garanties restent identiques.</p>
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">APRIL Santé Prévoyance (QUATREM) — APRIL Santé Mix Proximité, Hospitalisation niveau 3 / Frais de santé niveau 2</div>
+        <div class="price-line">75,23 € TTC/mois, effet au 7 janvier 2027</div>
       </div>
-      <div class="renfort-grid">
-        <div class="perk"><div class="amount">150 €/an</div><div class="label">Implants, parodontologie, prothèses non remboursées</div><p>Des soins dentaires que la Sécurité sociale ne rembourse pas et qui ne sont pas couverts sans l'option (hors soins esthétiques).</p></div>
-        <div class="perk"><div class="amount">40 €/an</div><div class="label">Médicaments et vaccins non remboursés</div><p>Sur prescription médicale : vaccins non remboursés (par exemple certains vaccins du voyageur), traitements antipaludéens, aide au sevrage tabagique (patchs, gommes), médicaments et compléments alimentaires prescrits.</p></div>
-        <div class="perk"><div class="amount">100 % + 150 €/an</div><div class="label">Cure thermale</div><p>Soins de cure remboursés par la Sécurité sociale, plus un forfait pour l'hébergement et le transport. Sans l'option, aucune prise en charge.</p></div>
-        <div class="perk"><div class="amount">+ 150 € par oreille</div><div class="label">Aides auditives de classe II</div><p>En plus des 100 % de base, tous les 4 ans. Ce forfait passe à 200 € dès la 3<sup>e</sup> année et à 250 € dès la 5<sup>e</sup>. Les aides auditives 100 % Santé restent intégralement remboursées avec ou sans l'option.</p></div>
-      </div>
-      <p class="renfort-foot"><b>En pratique</b> : l'option est rentabilisée dès qu'une seule de ces garanties est utilisée dans l'année, par exemple un soin de parodontologie ou un implant (jusqu'à 150 €), ou une cure thermale. Si aucun de ces besoins n'est prévu, la formule sans renfort offre la même couverture pour 6,88 € de moins par mois.</p>
     </div>
 
     <div class="why">
-      <h2>Ce qu'il faut retenir</h2>
+      <h2>Pourquoi cette formule</h2>
       <ul>
-        <li><b>H3 / FDS2 sans renfort (75,23 €)</b> : la formule la plus économique. Elle offre la meilleure couverture à l'hôpital (dépassements d'honoraires, chambre particulière, accompagnant) et rembourse le dentaire sans plafond annuel.</li>
-        <li><b>H3 / FDS2 + Renfort Senior (82,11 €)</b> : les mêmes garanties, avec en plus 150 €/an pour les implants et la parodontologie, 40 €/an de médicaments et vaccins non remboursés, la prise en charge des cures thermales et un forfait pour les aides auditives de classe II.</li>
-        <li><b>H2 / FDS3 sans renfort (87,08 €)</b> : de meilleurs remboursements en soins courants, prothèses dentaires, optique et médecines douces, mais une hospitalisation moins bien couverte et un plafond dentaire de 1 400 €/an.</li>
+        <li><b>Elle respecte votre budget</b> de 70 à 80 € par mois.</li>
+        <li><b>Vos besoins en optique, dentaire et audition sont couverts sans reste à charge par le 100 % Santé</b>, comme avec toute formule responsable.</li>
+        <li><b>La même protection à l'hôpital que la formule supérieure</b> : dépassements d'honoraires à 150 %, chambre particulière à 55 €/jour, frais d'accompagnant à 25 €/jour.</li>
+        <li><b>Un dentaire sans plafond annuel</b>, des médecines douces et une optique qui progressent avec l'ancienneté.</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <h2>La formule H3 / FDS3 : des garanties supérieures pour 13,43 € de plus par mois</h2>
+      <ul>
+        <li>Meilleurs remboursements au quotidien : spécialistes et imagerie à 150 %, auxiliaires médicaux et analyses à 125 %, soins dentaires à 150 % et prothèses à 200 %, lunettes de classe B jusqu'à 275 €, médecines douces à 60 €/an.</li>
+        <li>Elle dépasse toutefois votre budget (88,66 € par mois, soit 161,16 € de plus par an) et ses remboursements dentaires sont plafonnés à 1 400 € par an.</li>
+        <li>Elle se justifie si vous prévoyez des dépenses régulières hors 100 % Santé : spécialistes, soins dentaires, lunettes de marque, médecines douces.</li>
       </ul>
     </div>
 
@@ -198,10 +198,12 @@
       <ul>
         <li><b>Changement de mutuelle</b> : votre contrat actuel ayant plus d'un an, APRIL se charge de sa résiliation. La nouvelle couverture démarre le 7 janvier 2027, sans interruption.</li>
         <li><b>Pas de délai d'attente</b> : les garanties s'appliquent dès la date d'effet.</li>
-        <li><b>Bonus fidélité</b> : les forfaits optique, médecines douces et, avec le Renfort Senior, aides auditives augmentent à partir de la 3<sup>e</sup> puis de la 5<sup>e</sup> année d'adhésion.</li>
-        <li><b>Changement de formule en cours de contrat</b> : tout changement de niveau ou ajout de renfort est soumis à l'étude et à l'accord préalable d'APRIL. Mieux vaut donc choisir dès l'adhésion la formule adaptée à vos besoins.</li>
+        <li><b>Non couverts par ces deux formules</b> : implants, parodontologie, médicaments et vaccins non remboursés, cures thermales. Ils peuvent l'être en ajoutant le Renfort Senior à l'adhésion (+ 6,88 € par mois sur la formule recommandée).</li>
+        <li><b>Changement de formule en cours de contrat</b> : tout changement de niveau ou ajout de renfort est soumis à l'étude et à l'accord préalable d'APRIL.</li>
+        <li><b>Frais de dossier</b> : 20 €, prélevés une seule fois.</li>
       </ul>
     </div>
+
 
     <div class="docs">
       <h2>Pour consulter le détail</h2>
