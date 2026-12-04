@@ -66,6 +66,19 @@
     tbody td, tbody th { padding:8px 5px; overflow-wrap:break-word; hyphens:auto; }
     .price { font-size:14px; }
   }
+  .renfort { margin:32px 0 8px; border:1.5px solid var(--navy); border-radius:10px; overflow:hidden; background: var(--card-bg); }
+  .renfort-head { background: var(--navy); color:#fff; padding:14px 18px; }
+  .renfort-head h2 { margin:0; font-size:16px; }
+  .renfort-head p { margin:4px 0 0; font-size:13.5px; color:#d6d9e4; }
+  .renfort-head b { color: var(--gold); }
+  .renfort-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:12px; padding:16px; }
+  .perk { border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:6px; padding:12px 14px; background: var(--bg); }
+  .perk .amount { font-weight:700; color: var(--green); font-size:17px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .perk .amount { color:#7FD19B; } }
+  :root[data-theme="dark"] .perk .amount { color:#7FD19B; }
+  .perk .label { font-weight:700; font-size:14.5px; margin:2px 0 4px; }
+  .perk p { margin:0; font-size:13.5px; color: var(--muted); }
+  .renfort-foot { margin:0; padding:0 16px 16px; font-size:14px; }
   .why h2, .docs h2 { font-size:16px; margin:28px 0 10px; }
   .why ul, .docs ul { padding-left:18px; margin:0 0 16px; }
   .why li { margin-bottom:8px; font-size:14.5px; }
@@ -140,7 +153,7 @@
 
 <tr class="section"><th colspan="4">MÉDECINES DOUCES ET FORFAITS COMPLÉMENTAIRES</th></tr>
 <tr class="diff"><th>Médecines douces<br><small style="font-weight:400">ostéopathe, chiropracteur, acupuncteur, diététicien, sophrologue, psychologue…</small></th><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td><span class="best">60 €/an</span><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td></tr>
-<tr class="diff"><th>Médicaments et vaccins prescrits non remboursés</th><td>–</td><td><span class="best">40 €/an</span></td><td>–</td></tr>
+<tr class="diff"><th>Médicaments et vaccins prescrits non remboursés<br><small style="font-weight:400">dont sevrage tabagique, traitements antipaludéens, compléments alimentaires prescrits</small></th><td>–</td><td><span class="best">40 €/an</span></td><td>–</td></tr>
 <tr class="diff"><th>Cure thermale : soins remboursés</th><td>–</td><td><span class="best">100 %</span></td><td>–</td></tr>
 <tr class="diff"><th>Cure thermale : frais d'hébergement et de transport</th><td>–</td><td><span class="best">150 €/an</span></td><td>–</td></tr>
 <tr class="diff"><th>Lentilles acceptées par la Sécurité sociale</th><td>100 % + 20 €/an</td><td>100 % + 20 €/an</td><td><span class="best">100 % + 70 €/an</span></td></tr>
@@ -156,6 +169,20 @@
       </table>
     </div>
     <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Forfaits par an et par assuré, sauf mention contraire. Les lignes surlignées en vert correspondent aux différences entre les formules ; en gras vert, la meilleure garantie de la ligne. Détail, limites et exclusions dans les conditions générales.</p>
+
+    <div class="renfort">
+      <div class="renfort-head">
+        <h2>Ce qu'apporte le Renfort Senior</h2>
+        <p>Option ajoutée à la formule H3 / FDS2 : <b>+ 6,88 €/mois, soit 82,56 €/an</b>. Toutes les autres garanties restent identiques.</p>
+      </div>
+      <div class="renfort-grid">
+        <div class="perk"><div class="amount">150 €/an</div><div class="label">Implants, parodontologie, prothèses non remboursées</div><p>Des soins dentaires que la Sécurité sociale ne rembourse pas et qui ne sont pas couverts sans l'option (hors soins esthétiques).</p></div>
+        <div class="perk"><div class="amount">40 €/an</div><div class="label">Médicaments et vaccins non remboursés</div><p>Sur prescription médicale : vaccins non remboursés (par exemple certains vaccins du voyageur), traitements antipaludéens, aide au sevrage tabagique (patchs, gommes), médicaments et compléments alimentaires prescrits.</p></div>
+        <div class="perk"><div class="amount">100 % + 150 €/an</div><div class="label">Cure thermale</div><p>Soins de cure remboursés par la Sécurité sociale, plus un forfait pour l'hébergement et le transport. Sans l'option, aucune prise en charge.</p></div>
+        <div class="perk"><div class="amount">+ 150 € par oreille</div><div class="label">Aides auditives de classe II</div><p>En plus des 100 % de base, tous les 4 ans. Ce forfait passe à 200 € dès la 3<sup>e</sup> année et à 250 € dès la 5<sup>e</sup>. Les aides auditives 100 % Santé restent intégralement remboursées avec ou sans l'option.</p></div>
+      </div>
+      <p class="renfort-foot"><b>En pratique</b> : l'option est rentabilisée dès qu'une seule de ces garanties est utilisée dans l'année, par exemple un soin de parodontologie ou un implant (jusqu'à 150 €), ou une cure thermale. Si aucun de ces besoins n'est prévu, la formule sans renfort offre la même couverture pour 6,88 € de moins par mois.</p>
+    </div>
 
     <div class="why">
       <h2>Ce qu'il faut retenir</h2>
