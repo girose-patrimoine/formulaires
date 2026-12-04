@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif complémentaire santé</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6; --light-gold: #FBF2E3;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --light-gold: #2e2814; --border: #34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+    --light-navy: #232840; --light-green: #17301f; --light-gold: #2e2814; --border: #34394a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; }
+  .container { max-width:920px; margin:0 auto; padding:24px 16px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:660px; margin:0 auto 24px; font-size:14.5px; }
+  .box100 { border:1.5px solid var(--gold); background: var(--light-gold); border-radius:10px; padding:16px 20px; margin:0 0 28px; }
+  .box100 h2 { margin:0 0 8px; font-size:16px; color: var(--text); }
+  .box100 p { margin:0 0 8px; font-size:14.5px; }
+  .box100 ul { margin:0 0 8px; padding-left:18px; font-size:14.5px; }
+  .box100 li { margin-bottom:4px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; min-width:600px; }
+  table th:nth-child(1), table td:nth-child(1) { width:40%; }
+  table th:nth-child(n+2), table td:nth-child(n+2) { width:30%; }
+  thead th { background: var(--navy); color:#fff; padding:12px 8px; text-align:center; font-size:13.5px; vertical-align:top; }
+  thead th:first-child { text-align:left; }
+  thead th small { display:block; font-weight:400; color:#d6d9e4; margin-top:2px; }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  tbody td, tbody th { padding:9px 8px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); }
+  tbody tr.diff td { font-weight:600; }
+  .best { color: var(--green); font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .best { color:#7FD19B; } }
+  :root[data-theme="dark"] .best { color:#7FD19B; }
+  .price { font-weight:700; color: var(--navy); font-size:16px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .price { color: var(--gold); } }
+  :root[data-theme="dark"] .price { color: var(--gold); }
+  td small { display:block; font-weight:400; color: var(--muted); }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  @media (max-width: 600px) {
+    table { font-size:12px; min-width:0; }
+    table th:nth-child(1), table td:nth-child(1) { width:38%; }
+    table th:nth-child(n+2), table td:nth-child(n+2) { width:31%; }
+    .container { padding:20px 12px 48px; }
+    thead th { font-size:12px; padding:10px 5px; }
+    tbody td, tbody th { padding:8px 5px; overflow-wrap:break-word; hyphens:auto; }
+    .price { font-size:14px; }
+  }
+  thead th.reco { background: var(--green); }
+  .reco-card { margin:32px 0 8px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reco-body .price-line { color: var(--gold); } }
+  :root[data-theme="dark"] .reco-body .price-line { color: var(--gold); }
+  .why h2, .docs h2 { font-size:16px; margin:28px 0 10px; }
+  .why ul, .docs ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  :root[data-theme="dark"] .docs a { color: var(--gold); }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Votre complémentaire santé</h1>
+    <div class="subtitle">APRIL Santé Mix Proximité – adulte seul – effet au 7 janvier 2027</div>
+  </div>
+  <div class="container">
+    <p class="lead">Deux formules du même contrat, géré par APRIL Santé Prévoyance et assuré par QUATREM (groupe Malakoff Humanis). Elles ont le même niveau 3 en Hospitalisation (H) et diffèrent par le niveau du module Frais de santé (FDS), qui détermine les remboursements en soins courants, dentaire, optique et médecines douces.</p>
+
+    <div class="box100">
+      <h2>Contrats responsables : le 100 % Santé sans reste à charge</h2>
+      <p>Les deux formules sont des contrats responsables. Elles remboursent intégralement les équipements du panier <b>100 % Santé</b>, dans la limite des prix fixés par la réglementation :</p>
+      <ul>
+        <li><b>Optique</b> : lunettes de classe A (monture et verres, amincis et traités anti-reflet et anti-rayures) ;</li>
+        <li><b>Dentaire</b> : couronnes céramique sur les dents visibles, couronnes métalliques, bridges et prothèses amovibles du panier 100 % Santé ;</li>
+        <li><b>Audition</b> : aides auditives de classe I, garanties 4 ans.</li>
+      </ul>
+      <p>Les équipements hors panier, comme les montures de marque, les appareils auditifs de classe II ou les implants, laissent un reste à charge important. La différence entre les formules se fait donc surtout sur les autres garanties.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Garantie</th>
+          <th class="reco">H3 / FDS2<small>recommandée</small></th>
+          <th>H3 / FDS3<small>garanties renforcées</small></th>
+        </tr></thead>
+        <tbody>
+<tr class="section"><th colspan="3">COTISATION</th></tr>
+<tr class="diff"><th>Cotisation mensuelle TTC<br><small style="font-weight:400">association APRIL comprise (0,80 €)</small></th><td><span class="price">75,23 €</span></td><td><span class="price">88,66 €</span></td></tr>
+<tr class="diff"><th>Soit par an</th><td>902,76 €</td><td>1 063,92 €</td></tr>
+<tr><th>Frais de dossier (une seule fois)</th><td>20 €</td><td>20 €</td></tr>
+<tr><th>Évolution contractuelle</th><td colspan="2">+ 2,5 % au 1<sup>er</sup> janvier, plus l'évolution de la consommation médicale</td></tr>
+
+<tr class="section"><th colspan="3">HOSPITALISATION</th></tr>
+<tr><th>Frais de séjour, forfait journalier</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr><th>Honoraires – médecin OPTAM</th><td>150 %</td><td>150 %</td></tr>
+<tr><th>Honoraires – médecin non OPTAM</th><td>125 %</td><td>125 %</td></tr>
+<tr><th>Chambre particulière</th><td>55 €/jour</td><td>55 €/jour</td></tr>
+<tr><th>Frais d'accompagnant</th><td>25 €/jour</td><td>25 €/jour</td></tr>
+<tr><th>Chambre particulière en soins de suite et réadaptation (30 jours max)</th><td>55 €/jour</td><td>55 €/jour</td></tr>
+<tr><th>Forfait confort (TV, téléphone)</th><td>25 €/an</td><td>25 €/an</td></tr>
+
+<tr class="section"><th colspan="3">SOINS COURANTS</th></tr>
+<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin OPTAM</th><td>125 %</td><td><span class="best">150 %</span></td></tr>
+<tr class="diff"><th>Consultations, actes techniques, imagerie – médecin non OPTAM</th><td>100 %</td><td><span class="best">125 %</span></td></tr>
+<tr class="diff"><th>Auxiliaires médicaux, analyses, matériel médical</th><td>100 %</td><td><span class="best">125 %</span></td></tr>
+<tr><th>Médicaments remboursés, transport</th><td>100 %</td><td>100 %</td></tr>
+<tr><th>Psychologues (Mon soutien psy)</th><td>100 %</td><td>100 %</td></tr>
+
+<tr class="section"><th colspan="3">DENTAIRE</th></tr>
+<tr><th>Soins et prothèses 100 % Santé</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr class="diff"><th>Soins dentaires</th><td>125 %</td><td><span class="best">150 %</span></td></tr>
+<tr class="diff"><th>Prothèses hors 100 % Santé</th><td>150 %</td><td><span class="best">200 %</span></td></tr>
+<tr class="diff"><th>Plafond annuel des remboursements dentaires</th><td><span class="best">Aucun plafond</span></td><td>1 400 €/an<small>au-delà : 100 %</small></td></tr>
+<tr><th>Implants, parodontologie, prothèses non remboursées</th><td>–</td><td>–</td></tr>
+<tr><th>Orthodontie remboursée</th><td>100 %</td><td>100 %</td></tr>
+
+<tr class="section"><th colspan="3">MÉDECINES DOUCES ET FORFAITS</th></tr>
+<tr class="diff"><th>Médecines douces<br><small style="font-weight:400">ostéopathe, chiropracteur, acupuncteur, diététicien, sophrologue, psychologue…</small></th><td>40 €/an<small>60 € dès la 3<sup>e</sup> année, 80 € dès la 5<sup>e</sup></small></td><td><span class="best">60 €/an</span><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td></tr>
+<tr class="diff"><th>Lentilles acceptées par la Sécurité sociale</th><td>100 % + 20 €/an</td><td><span class="best">100 % + 70 €/an</span></td></tr>
+<tr class="diff"><th>Lentilles refusées par la Sécurité sociale</th><td>50 €/an</td><td><span class="best">100 €/an</span></td></tr>
+<tr class="diff"><th>Chirurgie réfractive de l'œil (laser)</th><td>100 €</td><td><span class="best">150 €</span></td></tr>
+<tr><th>Médicaments et vaccins prescrits non remboursés</th><td>–</td><td>–</td></tr>
+<tr><th>Cure thermale</th><td>–</td><td>–</td></tr>
+
+<tr class="section"><th colspan="3">OPTIQUE ET AUDITION HORS 100 % SANTÉ</th></tr>
+<tr><th>Lunettes et aides auditives 100 % Santé</th><td>Frais réels</td><td>Frais réels</td></tr>
+<tr class="diff"><th>Lunettes classe B, verres simples<br><small style="font-weight:400">1 équipement tous les 2 ans</small></th><td>100 €<small>150 € dès la 3<sup>e</sup> année, 200 € dès la 5<sup>e</sup></small></td><td><span class="best">150 €</span><small>200 € dès la 3<sup>e</sup> année, 250 € dès la 5<sup>e</sup></small></td></tr>
+<tr class="diff"><th>Lunettes classe B, verres progressifs ou complexes</th><td>200 €<small>250 € dès la 3<sup>e</sup> année, 300 € dès la 5<sup>e</sup></small></td><td><span class="best">275 €</span><small>325 € dès la 3<sup>e</sup> année, 375 € dès la 5<sup>e</sup></small></td></tr>
+<tr><th>Aides auditives classe II, par oreille<br><small style="font-weight:400">1 équipement tous les 4 ans</small></th><td>100 %</td><td>100 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Forfaits par an et par assuré, sauf mention contraire. Les lignes surlignées en vert correspondent aux différences entre les formules ; en gras vert, la meilleure garantie de la ligne. Détail, limites et exclusions dans les conditions générales.</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">APRIL Santé Prévoyance (QUATREM) — APRIL Santé Mix Proximité, Hospitalisation niveau 3 / Frais de santé niveau 2</div>
+        <div class="price-line">75,23 € TTC/mois, effet au 7 janvier 2027</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi cette formule</h2>
+      <ul>
+        <li><b>Elle respecte votre budget</b> de 70 à 80 € par mois.</li>
+        <li><b>Vos besoins en optique, dentaire et audition sont couverts sans reste à charge par le 100 % Santé</b>, comme avec toute formule responsable.</li>
+        <li><b>La même protection à l'hôpital que la formule supérieure</b> : dépassements d'honoraires à 150 %, chambre particulière à 55 €/jour, frais d'accompagnant à 25 €/jour.</li>
+        <li><b>Un dentaire sans plafond annuel</b>, des médecines douces et une optique qui progressent avec l'ancienneté.</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <h2>La formule H3 / FDS3 : des garanties supérieures pour 13,43 € de plus par mois</h2>
+      <ul>
+        <li>Meilleurs remboursements au quotidien : spécialistes et imagerie à 150 %, auxiliaires médicaux et analyses à 125 %, soins dentaires à 150 % et prothèses à 200 %, lunettes de classe B jusqu'à 275 €, médecines douces à 60 €/an.</li>
+        <li>Elle dépasse toutefois votre budget (88,66 € par mois, soit 161,16 € de plus par an) et ses remboursements dentaires sont plafonnés à 1 400 € par an.</li>
+        <li>Elle se justifie si vous prévoyez des dépenses régulières hors 100 % Santé : spécialistes, soins dentaires, lunettes de marque, médecines douces.</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <h2>Une solution intermédiaire : la formule recommandée + Renfort Senior (82,11 € par mois)</h2>
+      <p style="font-size:14.5px;margin:0 0 10px">Pour 6,88 € de plus par mois (82,56 € par an), le Renfort Senior peut être ajouté à la formule recommandée lors de l'adhésion. Toutes ses garanties restent identiques et s'y ajoutent :</p>
+      <ul>
+        <li><b>150 €/an</b> pour les implants, la parodontologie et les prothèses dentaires non remboursées par la Sécurité sociale ;</li>
+        <li><b>40 €/an</b> pour les médicaments et vaccins prescrits non remboursés (dont aide au sevrage tabagique, traitements antipaludéens) ;</li>
+        <li><b>la cure thermale</b> : soins remboursés pris en charge à 100 % et 150 €/an pour l'hébergement et le transport ;</li>
+        <li><b>150 € par oreille</b> en complément pour les aides auditives de classe II (200 € dès la 3<sup>e</sup> année, 250 € dès la 5<sup>e</sup>).</li>
+      </ul>
+      <p style="font-size:14.5px;margin:0">L'option est rentabilisée dès qu'une de ces garanties est utilisée dans l'année, par exemple pour un implant ou des soins de parodontologie.</p>
+    </div>
+
+    <div class="why">
+      <h2>Points d'attention</h2>
+      <ul>
+        <li><b>Changement de mutuelle</b> : votre contrat actuel ayant plus d'un an, APRIL se charge de sa résiliation. La nouvelle couverture démarre le 7 janvier 2027, sans interruption.</li>
+        <li><b>Pas de délai d'attente</b> : les garanties s'appliquent dès la date d'effet.</li>
+        <li><b>Non couverts par ces deux formules</b> : implants, parodontologie, médicaments et vaccins non remboursés, cures thermales, sauf ajout du Renfort Senior (voir ci-dessus).</li>
+        <li><b>Changement de formule en cours de contrat</b> : tout changement de niveau ou ajout de renfort est soumis à l'étude et à l'accord préalable d'APRIL.</li>
+        <li><b>Frais de dossier</b> : 20 €, prélevés une seule fois.</li>
+      </ul>
+    </div>
+
+
+    <div class="docs">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APRIL_Sante_Mix_Proximite.pdf">Document d'information sur le produit (IPID)</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APRIL_Sante_Mix_Proximite_MIX221222.pdf">Conditions générales APRIL Santé Mix Proximité</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      La fiche d'information et de conseil complète vous est transmise en pièce jointe.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
