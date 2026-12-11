@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif complémentaire santé</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:660px; margin:0 auto 24px; font-size:14.5px; }
+  .tiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin:0 0 28px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { border:1px solid var(--border); border-top:4px solid var(--green); border-radius:10px;
+    padding:14px 12px; text-align:center; background: var(--card-bg); }
+  .tile .big { font-size:22px; font-weight:800; color: var(--green); line-height:1.2; }
+  .tile .lbl { font-size:13px; color: var(--muted); margin-top:4px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:600px; font-size:14px; table-layout:fixed; }
+  @media (max-width: 600px) { table { min-width:0; font-size:11.5px; } th:nth-child(1), td:nth-child(1) { width:28%; } th:nth-child(n+2), td:nth-child(n+2) { width:24%; } tbody td small, tbody th small { font-size:10px; } thead th { font-size:11px; padding:8px 4px; } tbody td, tbody th { padding:7px 4px; overflow-wrap:anywhere; } }
+  th:nth-child(1), td:nth-child(1) { width: 31%; }
+  th:nth-child(n+2), td:nth-child(n+2) { width: 23%; }
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.cur { background:#5A6075; }
+  thead th.reco { background: var(--green); }
+  thead th .tag { display:block; color: var(--gold); font-size:11px; letter-spacing:0.5px; margin-top:3px; }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.cur-col { color: var(--muted); }
+  td.reco-col { border-left:2px solid var(--green); border-right:2px solid var(--green); }
+  .up { color: var(--green); font-weight:700; }
+  .down { color:#B3261E; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color:#F2B8B5; } :root:not([data-theme="light"]) .up, :root:not([data-theme="light"]) .tile .big { color:#7FD19B; } }
+  .price { font-weight:700; color: var(--navy); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .price { color: var(--gold); } }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reco-body .price-line { color: var(--gold); } }
+  .why h2, .docs h2 { font-size:16px; margin-bottom:10px; }
+  .why ul, .docs ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .note { font-size:14px; color: var(--muted); background: var(--light-navy); border-radius:8px; padding:12px 16px; margin:8px 0 24px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Votre nouvelle complémentaire santé</h1>
+    <div class="subtitle">Complémentaire santé individuelle – effet en janvier 2027</div>
+  </div>
+  <div class="container">
+    <p class="lead">Votre contrat actuel augmente de 25 % au 1<sup>er</sup> janvier 2027 et passerait d'environ 252,56 € à 315,70 € par mois. Nous avons sélectionné la solution qui préserve l'essentiel, en particulier le remboursement de vos <strong>aides auditives</strong>, pour un budget nettement plus léger.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="big">800 €</div><div class="lbl">par oreille pour vos aides auditives, comme aujourd'hui</div></div>
+      <div class="tile"><div class="big">−900 €</div><div class="lbl">d'économie par an par rapport à votre tarif 2027</div></div>
+      <div class="tile"><div class="big">70 €/jour</div><div class="lbl">en chambre particulière, contre 55 € aujourd'hui</div></div>
+      <div class="tile"><div class="big">0 jour</div><div class="lbl">de délai d'attente : vous êtes couverts dès le 1<sup>er</sup> jour</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Garantie</th>
+          <th class="cur">Contrat actuel<br><span style="font-weight:400;">Vitaneor 3 Plus F4</span></th>
+          <th class="reco">APRIL Cap Santé +<br><span style="font-weight:400;">Niveau 3 + Renfort Confort</span><span class="tag">RECOMMANDÉ</span></th>
+          <th>APICIL API Santé<br><span style="font-weight:400;">Sérénité 2</span></th>
+        </tr></thead>
+        <tbody>
+<tr class="section"><th colspan="4">COTISATION (POUR VOUS DEUX)</th></tr>
+<tr class="diff"><th>Cotisation mensuelle</th><td class="cur-col">315,70 €<br><small>(tarif 2027, +25 %)</small></td><td class="reco-col"><span class="price">239,52 €</span></td><td><span class="price">233 €</span></td></tr>
+<tr class="diff"><th>Économie sur l'année</th><td class="cur-col">–</td><td class="reco-col"><span class="up">▲</span> −904 €</td><td><span class="up">▲</span> −992 €</td></tr>
+<tr class="section"><th colspan="4">AIDES AUDITIVES</th></tr>
+<tr class="diff"><th>Appareil classe II, par oreille<br><small>(Sécurité sociale incluse)</small></th><td class="cur-col">800 €</td><td class="reco-col"><strong>800 €</strong></td><td><span class="down">▼</span> 700 €</td></tr>
+<tr><th>Équipement 100 % Santé</th><td class="cur-col">Sans reste à charge</td><td class="reco-col">Sans reste à charge</td><td>Sans reste à charge</td></tr>
+<tr class="section"><th colspan="4">HOSPITALISATION</th></tr>
+<tr class="diff"><th>Chambre particulière</th><td class="cur-col">55 €/jour</td><td class="reco-col"><span class="up">▲</span> 70 €/jour<br><small>80 € après 2 ans</small></td><td>50 €/jour</td></tr>
+<tr><th>Honoraires chirurgicaux (médecin OPTAM)</th><td class="cur-col">250 %</td><td class="reco-col">200 %<br><small>225 % après 2 ans</small></td><td>200 %</td></tr>
+<tr class="diff"><th>Forfait TV / téléphone</th><td class="cur-col">20 €/jour</td><td class="reco-col"><span class="up">▲</span> 30 €/jour</td><td>Non couvert</td></tr>
+<tr class="section"><th colspan="4">SOINS COURANTS</th></tr>
+<tr><th>Kiné, infirmier, analyses</th><td class="cur-col">150 %</td><td class="reco-col">150 %</td><td>130 %</td></tr>
+<tr><th>Consultations (médecin OPTAM)</th><td class="cur-col">175 %</td><td class="reco-col">150 %</td><td>200 %</td></tr>
+<tr><th>Pharmacie remboursée</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td><td>100 %</td></tr>
+<tr class="diff"><th>Médecines douces (ostéopathe, podologue…)</th><td class="cur-col">175 €/an</td><td class="reco-col">70 €/an par personne</td><td><span class="down">▼</span> Non couvert</td></tr>
+<tr class="section"><th colspan="4">OPTIQUE ET DENTAIRE</th></tr>
+<tr><th>Lunettes verres progressifs / complexes</th><td class="cur-col">300 €</td><td class="reco-col">250 €</td><td>300 €</td></tr>
+<tr><th>Prothèses dentaires remboursées</th><td class="cur-col">250 %</td><td class="reco-col">200 %</td><td>200 à 250 %</td></tr>
+<tr class="diff"><th>Plafond annuel prothèses</th><td class="cur-col">1 800 €</td><td class="reco-col">1 200 € par personne</td><td><span class="down">▼</span> 700 € puis 1 000 €</td></tr>
+<tr class="section"><th colspan="4">AUTRES</th></tr>
+<tr class="diff"><th>Cure thermale</th><td class="cur-col">100 % + 250 €/an</td><td class="reco-col">100 % + 75 €/an</td><td><span class="down">▼</span> Non couvert</td></tr>
+<tr class="diff"><th>Délai d'attente</th><td class="cur-col">–</td><td class="reco-col"><span class="up">▲</span> Aucun</td><td>Aucun</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Les lignes surlignées en vert correspondent aux principales différences. Cotisation APRIL hors cotisation associative (0,80 €/mois) et frais de dossier de 20 € à l'adhésion. Proposition APICIL sans Pack confort. Détail, limites et exclusions dans les conditions générales de chaque contrat.</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">APRIL Cap Santé +, niveau 3 avec Renfort Confort (assureur ACHEEL)</div>
+        <div class="price-line">239,52 € TTC/mois pour vous deux, effet au 14 janvier 2027</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi cette solution</h2>
+      <ul>
+        <li><strong>Vos aides auditives restent remboursées à 800 € par oreille</strong>, Sécurité sociale incluse, exactement comme aujourd'hui, et sans délai d'attente : votre équipement prévu en 2027 est couvert dès le premier jour.</li>
+        <li><strong>Environ 900 € d'économie par an</strong> par rapport à votre contrat en 2027, et 13 € de moins par mois que ce que vous payez déjà aujourd'hui.</li>
+        <li><strong>Un meilleur confort à l'hôpital</strong> : chambre particulière à 70 € par jour (80 € après 2 ans) et forfait TV/téléphone à 30 € par jour.</li>
+        <li><strong>Vos postes non remboursés par la Sécurité sociale restent couverts</strong> : médecines douces, dentaire non remboursé, médicaments non remboursés et frais de cure thermale.</li>
+      </ul>
+    </div>
+    <p class="note"><strong>Bon à savoir :</strong> les consultations, l'optique et les prothèses dentaires sont un peu moins remboursées qu'aujourd'hui. Sur vos dépenses des deux dernières années, l'écart représente environ 150 € par an, très largement compensé par l'économie de cotisation. La cotisation APRIL évolue de 3 % chaque 1<sup>er</sup> janvier, et le contrat ne comprend pas de garanties d'assistance.</p>
+
+    <div class="docs">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APRIL_Cap_Sante_Plus.pdf">IPID APRIL Cap Santé +</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APRIL_Cap_Sante_Plus_CPS102026.pdf">Conditions générales APRIL Cap Santé +</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APICIL_API_Sante_Serenite.pdf">IPID APICIL API Santé Sérénité</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APICIL_API_Sante_M-047.pdf">Conditions générales APICIL API Santé</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      Le détail des deux propositions vous a été transmis en pièces jointes.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
