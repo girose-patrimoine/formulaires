@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif complémentaire santé</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+    --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; margin-bottom:10px; }
+  .header .client { font-weight:700; font-size:17px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:640px; margin:0 auto 28px; font-size:14.5px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:560px; font-size:14px; table-layout:fixed; }
+  @media (max-width: 600px) { table.focus-table { min-width:0; } table {  font-size:12.5px; } thead th { font-size:12px; padding:10px 6px; } tbody td, tbody th { padding:8px 6px; overflow-wrap:anywhere; } }
+  table.main { min-width:640px; }
+  thead th.cur { background:#5A6075; }
+  td.cur-col { color: var(--muted); }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  .up { color: var(--green); font-weight:700; }
+  .down { color:#B3261E; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color:#F2B8B5; } :root:not([data-theme="light"]) .up { color:#7FD19B; } }
+  :root[data-theme="dark"] .down { color:#F2B8B5; } :root[data-theme="dark"] .up { color:#7FD19B; }
+
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.reco { background: var(--green); }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.reco-col { border-left:2px solid var(--navy); }
+  .price { font-weight:700; color: var(--navy); }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; color: var(--text); font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  .why h2 { font-size:16px; margin-bottom:10px; }
+  .why ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .focus { margin-top:32px; }
+  .focus h2 { font-size:16px; margin-bottom:6px; }
+  .focus p { font-size:14.5px; color: var(--muted); margin:0 0 12px; }
+  
+  td.focus-reco { background: var(--light-green); }
+  .docs h2 { font-size:16px; margin-bottom:10px; }
+  .docs ul { padding-left:18px; margin:0 0 16px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+
+  table.main th:nth-child(1), table.main td:nth-child(1) { width: 31%; }
+  table.main th:nth-child(n+2), table.main td:nth-child(n+2) { width: 23%; }
+  .focus-table th:nth-child(1), .focus-table td:nth-child(1) { width:34%; }
+  .focus-table th:nth-child(n+2), .focus-table td:nth-child(n+2) { width:22%; }
+  .todo { background:#fff3c4; color:#5a4300; padding:0 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Évolution de votre complémentaire santé</h1>
+    <div class="subtitle">Henner Solutions Indépendants Santé – changement de niveau au 1<sup>er</sup> janvier 2027</div>
+  </div>
+  <div class="container">
+    <p class="lead">Vous êtes aujourd'hui au niveau 4. En vue de votre projet dentaire de 2027, nous avons fait chiffrer par Henner un passage au niveau 5 ou au niveau 6 au 1<sup>er</sup> janvier 2027, première date possible. Le dentaire est détaillé en premier ; les autres postes suivent.</p>
+
+    <div class="table-wrap">
+      <table class="main">
+        <thead><tr><th>Garantie</th><th class="cur">Niveau 4<br><span style="font-weight:400;">votre niveau actuel</span></th><th class="reco">Niveau 5</th><th>Niveau 6</th></tr></thead>
+        <tbody>
+<tr class="section"><th colspan="4">COTISATION AU 1<sup>er</sup> JANVIER 2027</th></tr>
+<tr class="diff"><th>Cotisation mensuelle (TTC)</th><td class="cur-col"><span class="todo">[TARIF N4 2027]</span></td><td class="reco-col"><span class="price">325,26 €</span></td><td><span class="price">462,97 €</span></td></tr>
+<tr><th>Délai d'attente en cas de changement de niveau</th><td class="cur-col">–</td><td class="reco-col">Aucun</td><td>Aucun</td></tr>
+
+<tr class="section"><th colspan="4">DENTAIRE – ACTES REMBOURSÉS PAR LA SÉCURITÉ SOCIALE</th></tr>
+<tr class="diff"><th>Soins, radiologie dentaire</th><td class="cur-col">225 %</td><td class="reco-col"><span class="up">▲</span> 275 %</td><td><span class="up">▲</span> 350 %</td></tr>
+<tr class="diff"><th>Couronnes, bridges, prothèses amovibles, inlays-cores, inlays/onlays</th><td class="cur-col">225 %</td><td class="reco-col"><span class="up">▲</span> 275 %</td><td><span class="up">▲</span> 350 %</td></tr>
+<tr class="diff"><th>Couronne sur implant</th><td class="cur-col">225 %</td><td class="reco-col"><span class="up">▲</span> 275 %</td><td><span class="up">▲</span> 350 %</td></tr>
+<tr class="diff"><th>Plafond annuel des prothèses remboursées (hors 100 % Santé)</th><td class="cur-col">Pas de plafond</td><td class="reco-col">Pas de plafond</td><td><span class="down">▼</span> 1 800 €/an<br><small>au-delà : ticket modérateur seul</small></td></tr>
+<tr><th>Prothèses 100 % Santé</th><td class="cur-col">Sans reste à charge</td><td class="reco-col">Sans reste à charge</td><td>Sans reste à charge</td></tr>
+
+<tr class="section"><th colspan="4">DENTAIRE – ACTES NON REMBOURSÉS PAR LA SÉCURITÉ SOCIALE</th></tr>
+<tr class="diff"><th>Implant (racine)</th><td class="cur-col">300 €/implant</td><td class="reco-col"><span class="up">▲</span> 400 €/implant</td><td><span class="up">▲</span> 500 €/implant</td></tr>
+<tr class="diff"><th>Prothèses non remboursées</th><td class="cur-col">150 €/dent</td><td class="reco-col"><span class="up">▲</span> 200 €/dent</td><td><span class="up">▲</span> 250 €/dent</td></tr>
+<tr class="diff"><th>Parodontologie non remboursée</th><td class="cur-col">200 €/an</td><td class="reco-col"><span class="up">▲</span> 250 €/an</td><td><span class="up">▲</span> 300 €/an</td></tr>
+<tr class="diff"><th>Plafond annuel du dentaire non remboursé, par bénéficiaire (hors orthodontie)</th><td class="cur-col">800 € en 2027<br><small>1 000 € dès 2028 (bonus fidélité)</small></td><td class="reco-col"><span class="up">▲</span> 1 000 € en 2027 et 2028<br><small>1 200 € dès 2029 (bonus fidélité)</small></td><td><span class="up">▲</span> 1 200 € en 2027 et 2028<br><small>1 400 € dès 2029 (bonus fidélité)</small></td></tr>
+<tr><th>Orthodontie</th><td class="cur-col">175 % + 250 €/an</td><td class="reco-col"><span class="up">▲</span> 200 % + 300 €/an</td><td><span class="up">▲</span> 250 % + 350 €/an</td></tr>
+
+<tr class="section"><th colspan="4">HOSPITALISATION</th></tr>
+<tr><th>Frais de séjour, forfait journalier</th><td class="cur-col">100 % frais réels</td><td class="reco-col">100 % frais réels</td><td>100 % frais réels</td></tr>
+<tr class="diff"><th>Honoraires chirurgicaux – médecin OPTAM</th><td class="cur-col">270 % en 2027<br><small>290 % dès 2028</small></td><td class="reco-col"><span class="up">▲</span> 300 % en 2027<br><small>320 % en 2028, 340 % dès 2029</small></td><td><span class="up">▲</span> 350 % en 2027<br><small>370 % en 2028, 390 % dès 2029</small></td></tr>
+<tr><th>Honoraires chirurgicaux – médecin non OPTAM</th><td class="cur-col">200 %</td><td class="reco-col">200 %</td><td>200 %</td></tr>
+<tr class="diff"><th>Chambre particulière</th><td class="cur-col">60 €/jour</td><td class="reco-col"><span class="up">▲</span> 80 €/jour</td><td><span class="up">▲</span> 100 €/jour</td></tr>
+
+<tr class="section"><th colspan="4">SOINS COURANTS</th></tr>
+<tr class="diff"><th>Généralistes et spécialistes – médecin OPTAM</th><td class="cur-col">220 % en 2027<br><small>240 % dès 2028</small></td><td class="reco-col"><span class="up">▲</span> 250 % en 2027<br><small>270 % en 2028, 290 % dès 2029</small></td><td><span class="up">▲</span> 350 % en 2027<br><small>370 % en 2028, 390 % dès 2029</small></td></tr>
+<tr class="diff"><th>Généralistes et spécialistes – médecin non OPTAM</th><td class="cur-col">180 %</td><td class="reco-col"><span class="up">▲</span> 200 %</td><td><span class="up">▲</span> 200 %</td></tr>
+<tr class="diff"><th>Analyses, auxiliaires médicaux (kiné, infirmier…)</th><td class="cur-col">200 %</td><td class="reco-col"><span class="up">▲</span> 250 %</td><td><span class="up">▲</span> 350 %</td></tr>
+<tr class="diff"><th>Médicaments prescrits non remboursés</th><td class="cur-col">50 €/an</td><td class="reco-col"><span class="up">▲</span> 65 €/an</td><td><span class="up">▲</span> 80 €/an</td></tr>
+
+<tr class="section"><th colspan="4">OPTIQUE (1 équipement tous les 2 ans)</th></tr>
+<tr class="diff"><th>Monture + verres simples</th><td class="cur-col">200 €</td><td class="reco-col"><span class="up">▲</span> 240 €</td><td><span class="up">▲</span> 300 €</td></tr>
+<tr class="diff"><th>Monture + verres complexes</th><td class="cur-col">300 €</td><td class="reco-col"><span class="up">▲</span> 350 €</td><td><span class="up">▲</span> 450 €</td></tr>
+<tr class="diff"><th>Monture + verres très complexes</th><td class="cur-col">400 €</td><td class="reco-col"><span class="up">▲</span> 500 €</td><td><span class="up">▲</span> 600 €</td></tr>
+<tr class="diff"><th>Lentilles remboursées</th><td class="cur-col">150 €/an</td><td class="reco-col"><span class="up">▲</span> 200 €/an</td><td><span class="up">▲</span> 250 €/an</td></tr>
+
+<tr class="section"><th colspan="4">AUTRES POSTES</th></tr>
+<tr class="diff"><th>Aides auditives à tarif libre (par oreille)</th><td class="cur-col">200 %</td><td class="reco-col"><span class="up">▲</span> 300 %</td><td><span class="up">▲</span> 400 %</td></tr>
+<tr class="diff"><th>Médecines douces (ostéopathe, acupuncteur…)</th><td class="cur-col">40 €/acte<br><small>3 actes/an</small></td><td class="reco-col"><span class="up">▲</span> 45 €/acte<br><small>4 actes/an</small></td><td><span class="up">▲</span> 55 €/acte<br><small>4 actes/an</small></td></tr>
+<tr class="diff"><th>Cure thermale</th><td class="cur-col">250 % + 200 €</td><td class="reco-col"><span class="up">▲</span> 300 % + 250 €</td><td><span class="up">▲</span> 400 % + 300 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Aides auditives plafonnées à 1 700 € par oreille dans les trois niveaux. <span class="up">▲</span> / <span class="down">▼</span> : meilleur / moins bon que votre niveau actuel. Les lignes surlignées en vert correspondent aux différences. Les montants « en 2027 / 2028 » tiennent compte du bonus fidélité : conservé si vous restez au niveau 4, remis à zéro en cas de changement de niveau. Détail, limites et exclusions dans le tableau de garanties et la notice d'information.</p>
+
+    <div class="focus">
+      <h2>Exemple : une couronne dentaire</h2>
+      <p>Pour une couronne dont la base de remboursement de la Sécurité sociale est de 120 €, Sécurité sociale incluse :</p>
+      <div class="table-wrap">
+        <table class="focus-table">
+          <thead><tr><th></th><th class="cur">Niveau 4</th><th class="reco">Niveau 5</th><th>Niveau 6</th></tr></thead>
+          <tbody>
+            <tr><th>Remboursement par couronne</th><td class="cur-col">270 €</td><td class="focus-reco">330 €</td><td>420 €</td></tr>
+            <tr><th>Gain par rapport au niveau 4</th><td class="cur-col">–</td><td class="focus-reco"><span class="up">+60 €</span></td><td><span class="up">+150 €</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">Henner Solutions Indépendants Santé – Niveau 5</div>
+        <div class="price-line">325,26 € TTC/mois, au 1<sup>er</sup> janvier 2027</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi ce niveau</h2>
+      <ul>
+        <li>Il renforce tous les postes dentaires utiles à votre projet : 275 % sur les soins et les prothèses remboursées, 400 € par implant, 200 € par prothèse non remboursée.</li>
+        <li>Le plafond du dentaire non remboursé passe à 1 000 € par an et par bénéficiaire dès 2027, contre 800 € au niveau 4.</li>
+        <li>Contrairement au niveau 6, il n'a pas de plafond annuel sur les prothèses remboursées : un projet important reste couvert à 275 % jusqu'au bout.</li>
+        <li>Aucun délai d'attente : les nouvelles garanties s'appliquent dès le 1<sup>er</sup> janvier 2027.</li>
+      </ul>
+    </div>
+
+    <div class="why"><h2>Points d'attention</h2><ul>
+      <li><b>Bonus fidélité</b> : il est perdu en cas de changement de niveau et repart de zéro sur le nouveau niveau. En dentaire, il ne porte que sur le plafond du dentaire non remboursé, à partir de la 3<sup>e</sup> année : il n'a donc aucun effet en 2027. Au niveau 5, il s'appliquera à partir de 2029 au lieu de 2028.</li>
+      <li><b>Niveau 6</b> : il rembourse mieux chaque acte (350 %), mais coûte 137,71 € de plus par mois que le niveau 5 (1 652,52 € par an) et plafonne les prothèses remboursées à 1 800 € par an. Il ne se justifie pas pour un projet dentaire, même important.</li>
+      <li><b>Le gain dépend de votre projet</b> : transmettez-nous le devis de votre dentiste, nous calculerons votre reste à charge au niveau 4 et au niveau 5 pour vérifier que le gain couvre la hausse de cotisation.</li>
+    </ul></div>
+
+    <div class="docs">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/TG_Sante_Henner_Solutions_Independants.pdf">Tableau de garanties Henner Solutions Indépendants Santé (niveaux 1 à 6)</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
