@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Comparatif APRIL Cap Santé + niveaux 3 et 4</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:660px; margin:0 auto 24px; font-size:14.5px; }
+  .tiles { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin:0 0 28px; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { border:1px solid var(--border); border-top:4px solid var(--green); border-radius:10px;
+    padding:14px 12px; text-align:center; background: var(--card-bg); }
+  .tile .big { font-size:22px; font-weight:800; color: var(--green); line-height:1.2; }
+  .tile .lbl { font-size:13px; color: var(--muted); margin-top:4px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:600px; font-size:14px; table-layout:fixed; }
+  @media (max-width: 600px) { table { min-width:0; font-size:11.5px; } th:nth-child(1), td:nth-child(1) { width:28%; } th:nth-child(n+2), td:nth-child(n+2) { width:24%; } tbody td small, tbody th small { font-size:10px; } thead th { font-size:11px; padding:8px 4px; } tbody td, tbody th { padding:7px 4px; overflow-wrap:anywhere; } }
+  th:nth-child(1), td:nth-child(1) { width: 31%; }
+  th:nth-child(n+2), td:nth-child(n+2) { width: 23%; }
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.cur { background:#5A6075; }
+  thead th.reco { background: var(--green); }
+  thead th .tag { display:block; color: var(--gold); font-size:11px; letter-spacing:0.5px; margin-top:3px; }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.cur-col { color: var(--muted); }
+  td.reco-col { border-left:2px solid var(--green); border-right:2px solid var(--green); }
+  .up { color: var(--green); font-weight:700; }
+  .down { color:#B3261E; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color:#F2B8B5; } :root:not([data-theme="light"]) .up, :root:not([data-theme="light"]) .tile .big { color:#7FD19B; } }
+  .price { font-weight:700; color: var(--navy); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .price { color: var(--gold); } }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reco-body .price-line { color: var(--gold); } }
+  .why h2, .docs h2 { font-size:16px; margin-bottom:10px; }
+  .why ul, .docs ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .note { font-size:14px; color: var(--muted); background: var(--light-navy); border-radius:8px; padding:12px 16px; margin:8px 0 24px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>APRIL Cap Santé + : niveau 3 ou niveau 4 ?</h1>
+    <div class="subtitle">Étude comparative – complémentaire santé individuelle</div>
+  </div>
+  <div class="container">
+    <p class="lead">Voici la comparaison demandée entre le <strong>niveau 3 avec Renfort Confort</strong>, que nous vous avons recommandé, et le <strong>niveau 4</strong>, avec ou sans Renfort Confort. Cotisations pour vous deux.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="big">239,52 €</div><div class="lbl">par mois – niveau 3 + Renfort Confort<br><strong>notre recommandation</strong></div></div>
+      <div class="tile" style="border-top-color:#5A6075;"><div class="big" style="color:#5A6075;">275,57 €</div><div class="lbl">par mois – niveau 4 seul<br>+36,05 €/mois</div></div>
+      <div class="tile" style="border-top-color:#5A6075;"><div class="big" style="color:#5A6075;">298,65 €</div><div class="lbl">par mois – niveau 4 + Renfort Confort<br>+59,13 €/mois</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Garantie</th>
+          <th class="reco">Niveau 3<br><span style="font-weight:400;">+ Renfort Confort</span><span class="tag">RECOMMANDÉ</span></th>
+          <th class="cur">Niveau 4<br><span style="font-weight:400;">seul</span></th>
+          <th>Niveau 4<br><span style="font-weight:400;">+ Renfort Confort</span></th>
+        </tr></thead>
+        <tbody>
+<tr class="section"><th colspan="4">COTISATION (POUR VOUS DEUX)</th></tr>
+<tr class="diff"><th>Cotisation mensuelle</th><td class="reco-col"><span class="price">239,52 €</span></td><td class="cur-col"><span class="price">275,57 €</span></td><td><span class="price">298,65 €</span></td></tr>
+<tr class="diff"><th>Écart sur l'année</th><td class="reco-col">–</td><td class="cur-col"><span class="down">▲</span> +433 €</td><td><span class="down">▲</span> +710 €</td></tr>
+<tr class="section"><th colspan="4">AIDES AUDITIVES</th></tr>
+<tr class="diff"><th>Appareil classe II, par oreille<br><small>(Sécurité sociale incluse)</small></th><td class="reco-col"><strong>800 €</strong><br><small>dont 200 € de Renfort</small></td><td class="cur-col"><span class="down">▼</span> 650 €</td><td><span class="up">▲</span> <strong>900 €</strong><br><small>dont 250 € de Renfort</small></td></tr>
+<tr><th>Équipement 100 % Santé (classe I)</th><td class="reco-col">Sans reste à charge</td><td class="cur-col">Sans reste à charge</td><td>Sans reste à charge</td></tr>
+<tr class="section"><th colspan="4">DENTAIRE</th></tr>
+<tr class="diff"><th>Dentaire non remboursé par la Sécurité sociale<br><small>(prothèses, implants, parodontologie)</small></th><td class="reco-col"><strong>100 €/an</strong> par personne</td><td class="cur-col"><span class="down">▼</span> Non couvert</td><td><span class="up">▲</span> <strong>150 €/an</strong> par personne</td></tr>
+<tr><th>Soins / prothèses remboursés</th><td class="reco-col">150 % / 200 %</td><td class="cur-col">200 % / 250 %</td><td>200 % / 250 %</td></tr>
+<tr><th>Plafond annuel prothèses</th><td class="reco-col">1 200 €</td><td class="cur-col">1 500 €</td><td>1 500 €</td></tr>
+<tr class="section"><th colspan="4">HOSPITALISATION</th></tr>
+<tr><th>Honoraires chirurgicaux (médecin OPTAM)</th><td class="reco-col">200 %</td><td class="cur-col">250 %</td><td>250 %</td></tr>
+<tr><th>Chambre particulière</th><td class="reco-col">70 €/jour</td><td class="cur-col">80 €/jour</td><td>80 €/jour</td></tr>
+<tr class="section"><th colspan="4">SOINS COURANTS ET OPTIQUE</th></tr>
+<tr><th>Consultations (médecin OPTAM)</th><td class="reco-col">150 %</td><td class="cur-col">175 %</td><td>175 %</td></tr>
+<tr><th>Kiné, infirmier, analyses</th><td class="reco-col">150 %</td><td class="cur-col">175 %</td><td>175 %</td></tr>
+<tr class="diff"><th>Médecines douces (ostéopathe, podologue…)</th><td class="reco-col">70 €/an par personne</td><td class="cur-col"><span class="down">▼</span> 40 €/an</td><td>90 €/an</td></tr>
+<tr><th>Lunettes verres progressifs / complexes</th><td class="reco-col">250 €</td><td class="cur-col">300 €</td><td>300 €</td></tr>
+<tr class="section"><th colspan="4">AUTRES FORFAITS DU RENFORT CONFORT</th></tr>
+<tr class="diff"><th>Médicaments non remboursés / cure thermale</th><td class="reco-col">40 €/an / 75 €/an</td><td class="cur-col"><span class="down">▼</span> Non couverts</td><td>50 €/an / 100 €/an</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus. Les lignes surlignées en vert correspondent aux principales différences. Forfaits par personne et par année d'adhésion. Cotisations hors cotisation associative APRIL (0,80 €/mois) – frais de dossier de 20 € offerts. Aucun délai d'attente. Détail, limites et exclusions dans les conditions générales.</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">NOTRE RECOMMANDATION RESTE INCHANGÉE</div>
+        <div class="formule">APRIL Cap Santé +, niveau 3 avec Renfort Confort</div>
+        <div class="price-line">239,52 € TTC/mois pour vous deux</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi le Renfort Confort est essentiel</h2>
+      <ul>
+        <li><strong>C'est lui qui fait le remboursement de vos aides auditives</strong> : sans Renfort, le niveau 4 ne rembourse que 650 € par oreille, moins que le niveau 3 avec Renfort (800 €).</li>
+        <li><strong>C'est lui qui couvre le dentaire non remboursé par la Sécurité sociale</strong> (prothèses, implants, parodontologie).</li>
+        <li>Il prend aussi en charge les médecines douces, les médicaments non remboursés et les frais de cure thermale.</li>
+      </ul>
+      <h2>Pourquoi le niveau 3 avec Renfort reste notre recommandation</h2>
+      <ul>
+        <li>Il préserve votre remboursement auditif de <strong>800 € par oreille</strong>, comme aujourd'hui.</li>
+        <li>Il reste <strong>dans votre budget</strong> : 239,52 € par mois, soit environ 900 € d'économie par an par rapport à votre contrat en 2027.</li>
+        <li>Le niveau 4 avec Renfort améliore surtout les consultations, l'hôpital, l'optique et les prothèses dentaires, pour <strong>710 € de plus par an</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="docs">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/c-har9h4bo.html">Notre comparatif initial (APRIL niveau 3 + Renfort / APICIL)</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APRIL_Cap_Sante_Plus.pdf">IPID APRIL Cap Santé +</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APRIL_Cap_Sante_Plus_CPS102026.pdf">Conditions générales APRIL Cap Santé +</a></li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      Le détail des propositions vous a été transmis en pièces jointes.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
