@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Votre proposition de complémentaire santé</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+    --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; margin-bottom:10px; }
+  .header .client { font-weight:700; font-size:17px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:640px; margin:0 auto 28px; font-size:14.5px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:560px; font-size:14px; table-layout:fixed; }
+  @media (max-width: 600px) { table.focus-table { min-width:0; } table {  font-size:12.5px; } thead th { font-size:12px; padding:10px 6px; } tbody td, tbody th { padding:8px 6px; overflow-wrap:anywhere; } }
+  table.main { min-width:640px; }
+  table.main th:nth-child(1), table.main td:nth-child(1) { width: 28%; }
+  table.main th:nth-child(n+2), table.main td:nth-child(n+2) { width: 24%; }
+  thead th.cur { background:#5A6075; }
+  td.cur-col { color: var(--muted); }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  .up { color: var(--green); font-weight:700; }
+  .down { color:#B3261E; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color:#F2B8B5; } :root:not([data-theme="light"]) .up { color:#7FD19B; } }
+  :root[data-theme="dark"] .down { color:#F2B8B5; } :root[data-theme="dark"] .up { color:#7FD19B; }
+
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.reco { background: var(--green); }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--light-navy); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.reco-col { border-left:2px solid var(--navy); }
+  .price { font-weight:700; color: var(--navy); }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; color: var(--text); font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  .why h2 { font-size:16px; margin-bottom:10px; }
+  .why ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .focus { margin-top:32px; }
+  .focus h2 { font-size:16px; margin-bottom:6px; }
+  .focus p { font-size:14.5px; color: var(--muted); margin:0 0 12px; }
+  .focus-table th:nth-child(1), .focus-table td:nth-child(1) { width:40%; }
+  .focus-table th:nth-child(2), .focus-table td:nth-child(2),
+  .focus-table th:nth-child(3), .focus-table td:nth-child(3) { width:30%; }
+  td.focus-reco { background: var(--light-green); }
+  .docs h2 { font-size:16px; margin-bottom:10px; }
+  .docs ul { padding-left:18px; margin:0 0 16px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+  .criteria { margin:0 0 26px; border-left:4px solid var(--gold); background: var(--light-navy); border-radius:6px; padding:14px 18px; }
+  .criteria h2 { font-size:15px; margin:0 0 8px; color: var(--text); }
+  .criteria ul { padding-left:18px; margin:0; }
+  .criteria li { font-size:14px; margin-bottom:6px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Votre proposition de complémentaire santé</h1>
+    <div class="subtitle">APRIL Santé Mix Proximité – assurée seule – effet prévu au 19 janvier 2027</div>
+  </div>
+  <div class="container">
+    <p class="lead">Votre contrat actuel (Cegema Liberté Santé, formule L3) passe à 230,99 € par mois au 1<sup>er</sup> janvier 2027 (+34,3 %). Nous vous proposons deux formules du contrat APRIL Santé Mix Proximité, qui ne diffèrent que par le niveau de l'hospitalisation.</p>
+
+    <div class="criteria">
+      <h2>Nos critères de sélection, pour votre sécurité</h2>
+      <ul>
+        <li><b>Aucun délai d'attente</b> : vos garanties s'appliquent pleinement dès la date d'effet, sans carence ni plafond réduit les premiers mois.</li>
+        <li><b>Contrats responsables, conformes au 100 % Santé</b> : équipements du panier 100 % Santé pris en charge intégralement, garanties adaptées automatiquement aux évolutions réglementaires, fiscalité plus favorable.</li>
+        <li><b>Sans questionnaire médical</b> à l'adhésion.</li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table class="main">
+        <thead><tr><th>Garantie</th><th class="cur">Cegema L3<br><span style="font-weight:400;">contrat actuel</span></th><th class="reco">APRIL H3 / FDS3<br><span style="font-weight:400;">recommandée</span></th><th>APRIL H2 / FDS3<br><span style="font-weight:400;">option budget</span></th></tr></thead>
+        <tbody>
+<tr class="section"><th colspan="4">COTISATION</th></tr>
+<tr class="diff"><th>Cotisation mensuelle TTC</th><td class="cur-col">230,99 €<br><small>(2027, frais inclus)</small></td><td class="reco-col"><span class="price">184,73 €</span><br><small>+ 0,80 € d'association</small></td><td><span class="price">173,72 €</span><br><small>+ 0,80 € d'association</small></td></tr>
+<tr class="diff"><th>Économie par rapport au contrat actuel</th><td class="cur-col">–</td><td class="reco-col">−45,46 €/mois<br>soit −545,52 €/an</td><td>−56,47 €/mois<br>soit −677,64 €/an</td></tr>
+<tr class="diff"><th>Frais de dossier (une seule fois)</th><td class="cur-col">–</td><td class="reco-col">20 €</td><td>20 €</td></tr>
+<tr class="diff"><th>Contrat responsable / 100 % Santé</th><td class="cur-col">Non</td><td class="reco-col"><span class="up">▲</span> Oui</td><td><span class="up">▲</span> Oui</td></tr>
+<tr><th>Délai d'attente / questionnaire médical</th><td class="cur-col">–</td><td class="reco-col">Aucun / aucun</td><td>Aucun / aucun</td></tr>
+<tr><th>Gestionnaire / assureur</th><td class="cur-col">Cegema / L'Équité</td><td class="reco-col">APRIL Santé Prévoyance / QUATREM</td><td>APRIL Santé Prévoyance / QUATREM</td></tr>
+<tr class="section"><th colspan="4">HOSPITALISATION</th></tr>
+<tr><th>Frais de séjour, forfait journalier</th><td class="cur-col">Frais réels</td><td class="reco-col">Frais réels</td><td>Frais réels</td></tr>
+<tr class="diff"><th>Honoraires – médecin DPTAM</th><td class="cur-col">150 %</td><td class="reco-col">150 %</td><td><span class="down">▼</span> 125 %</td></tr>
+<tr class="diff"><th>Honoraires – médecin non DPTAM</th><td class="cur-col">150 %</td><td class="reco-col"><span class="down">▼</span> 125 %</td><td><span class="down">▼</span> 100 %</td></tr>
+<tr class="diff"><th>Chambre particulière</th><td class="cur-col">50 €/jour<br><small>(30 jours/an)</small></td><td class="reco-col"><span class="up">▲</span> 55 €/jour</td><td><span class="down">▼</span> 40 €/jour</td></tr>
+<tr class="diff"><th>Chambre particulière en ambulatoire</th><td class="cur-col">30 €/an</td><td class="reco-col"><span class="up">▲</span> Incluse (55 €/jour)</td><td><span class="up">▲</span> Incluse (40 €/jour)</td></tr>
+<tr class="diff"><th>Chambre en soins de réadaptation</th><td class="cur-col">25 €/jour<br><small>(20 jours/an)</small></td><td class="reco-col"><span class="up">▲</span> 55 €/jour<br><small>(30 jours/an)</small></td><td><span class="up">▲</span> 40 €/jour<br><small>(30 jours/an)</small></td></tr>
+<tr class="diff"><th>Frais d'accompagnant</th><td class="cur-col">10 €/jour</td><td class="reco-col"><span class="up">▲</span> 25 €/jour</td><td><span class="up">▲</span> 20 €/jour</td></tr>
+<tr class="diff"><th>Confort (TV, téléphone)</th><td class="cur-col">10 €/jour<br><small>(30 jours/an)</small></td><td class="reco-col"><span class="down">▼</span> 25 €/an</td><td><span class="down">▼</span> 20 €/an</td></tr>
+<tr class="section"><th colspan="4">SOINS COURANTS</th></tr>
+<tr><th>Consultations – médecin DPTAM</th><td class="cur-col">150 %</td><td class="reco-col">150 %</td><td>150 %</td></tr>
+<tr class="diff"><th>Consultations – médecin non DPTAM</th><td class="cur-col">100 %</td><td class="reco-col"><span class="up">▲</span> 125 %</td><td><span class="up">▲</span> 125 %</td></tr>
+<tr class="diff"><th>Imagerie, actes techniques (DPTAM / non DPTAM)</th><td class="cur-col">100 % / 100 %</td><td class="reco-col"><span class="up">▲</span> 150 % / 125 %</td><td><span class="up">▲</span> 150 % / 125 %</td></tr>
+<tr class="diff"><th>Auxiliaires médicaux (podologue, kiné, infirmier)</th><td class="cur-col">100 %</td><td class="reco-col"><span class="up">▲</span> 125 %</td><td><span class="up">▲</span> 125 %</td></tr>
+<tr class="diff"><th>Analyses, matériel médical</th><td class="cur-col">100 %</td><td class="reco-col"><span class="up">▲</span> 125 %</td><td><span class="up">▲</span> 125 %</td></tr>
+<tr><th>Médicaments remboursés</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td><td>100 %</td></tr>
+<tr class="diff"><th>Médecines douces (podologue, acupuncteur, ostéopathe…)</th><td class="cur-col">70 €/an<br><small>(40 €/séance max)</small></td><td class="reco-col"><span class="down">▼</span> 60 €/an (années 1-2)<br><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td><td><span class="down">▼</span> 60 €/an (années 1-2)<br><small>90 € dès la 3<sup>e</sup> année, 120 € dès la 5<sup>e</sup></small></td></tr>
+<tr class="diff"><th>Cure thermale</th><td class="cur-col">100 % + 80 €/an</td><td class="reco-col"><span class="down">▼</span> Non couverte</td><td><span class="down">▼</span> Non couverte</td></tr>
+<tr class="section"><th colspan="4">DENTAIRE</th></tr>
+<tr class="diff"><th>Soins dentaires (dont détartrage)</th><td class="cur-col">125 %</td><td class="reco-col"><span class="up">▲</span> 150 %</td><td><span class="up">▲</span> 150 %</td></tr>
+<tr class="diff"><th>Prothèses hors 100 % Santé</th><td class="cur-col">Forfait 450 €/an</td><td class="reco-col">200 %<br><small>(plafond 1 400 €/an)</small></td><td>200 %<br><small>(plafond 1 400 €/an)</small></td></tr>
+<tr class="diff"><th>Soins et prothèses 100 % Santé</th><td class="cur-col">Dans la limite des forfaits</td><td class="reco-col"><span class="up">▲</span> Frais réels</td><td><span class="up">▲</span> Frais réels</td></tr>
+<tr class="section"><th colspan="4">OPTIQUE ET AIDES AUDITIVES</th></tr>
+<tr class="diff"><th>Lunettes verres simples / complexes</th><td class="cur-col">150 € / 225 €</td><td class="reco-col">150 € / <span class="up">▲</span> 275 €</td><td>150 € / <span class="up">▲</span> 275 €</td></tr>
+<tr class="diff"><th>Aides auditives classe II, par oreille</th><td class="cur-col">490 €</td><td class="reco-col">100 % BR</td><td>100 % BR</td></tr>
+<tr class="diff"><th>Équipements 100 % Santé</th><td class="cur-col">Dans la limite des forfaits</td><td class="reco-col"><span class="up">▲</span> Frais réels</td><td><span class="up">▲</span> Frais réels</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale (BR), remboursement de la Sécurité sociale inclus. <span class="up">▲</span> / <span class="down">▼</span> : supérieur / inférieur au contrat actuel. Les lignes surlignées en vert correspondent aux différences entre les contrats. DPTAM : médecins adhérents à l'OPTAM ou l'OPTAM-ACO. Propositions APRIL sous réserve d'acceptation. Détail, limites et exclusions dans les conditions générales.</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">APRIL Santé Prévoyance (QUATREM) — APRIL Santé Mix Proximité, Hospitalisation niveau 3 / Frais de santé niveau 3</div>
+        <div class="price-line">184,73 € TTC/mois + 0,80 €/mois d'association</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi cette formule</h2>
+      <ul>
+        <li><b>Une hospitalisation solide</b>, au niveau de votre contrat actuel : honoraires à 150 % chez les médecins DPTAM, chambre particulière à 55 €/jour (y compris en ambulatoire et en réadaptation), frais d'accompagnant à 25 €/jour.</li>
+        <li><b>Un contrat plus sûr</b> : responsable, conforme au 100 % Santé, sans délai d'attente ni questionnaire médical.</li>
+        <li><b>Des soins courants et un dentaire mieux remboursés</b> : auxiliaires médicaux (dont podologue), analyses et matériel médical à 125 %, imagerie à 150 %, soins dentaires à 150 %.</li>
+        <li><b>Une économie réelle</b> : 45,46 € de moins par mois qu'en 2027 avec votre contrat actuel, soit 545,52 € par an.</li>
+      </ul>
+    </div>
+
+    <div class="why"><h2>Points d'attention</h2><ul>
+      <li><b>Médecines douces</b> : 60 €/an les deux premières années (contre 70 € aujourd'hui), puis 90 € dès la 3<sup>e</sup> année et 120 € dès la 5<sup>e</sup>.</li>
+      <li><b>Option budget (niveau 2)</b> : 11,01 € de moins par mois, mais une hospitalisation nettement réduite (honoraires à 125 % et 100 %, chambre particulière à 40 €/jour).</li>
+      <li><b>Postes non repris</b> : cure thermale et aide à domicile après hospitalisation ; forfait confort limité à 25 €/an.</li>
+      <li><b>Changement de contrat</b> : APRIL se charge de résilier votre contrat actuel ; la résiliation prend effet un mois après sa réception.</li>
+    </ul></div>
+
+    <div class="docs">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APRIL_Sante_Mix_Proximite.pdf">Document d'information (IPID) APRIL Santé Mix Proximité</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APRIL_Sante_Mix_Proximite_MIX221222.pdf">Conditions générales APRIL Santé Mix Proximité</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      La fiche d'information et de conseil complète vous a été transmise en pièce jointe.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
