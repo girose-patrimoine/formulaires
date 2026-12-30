@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Votre proposition de complémentaire santé</title>
+<style>
+  :root {
+    --navy: #1B234A; --gold: #DEAD0F; --green: #2E7D4F;
+    --light-green: #E7F4EC; --light-navy: #EEF0F6;
+    --text: #222222; --muted: #5A5A5A; --bg: #FFFFFF;
+    --card-bg: #FFFFFF; --border: #D8D8D8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+      --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171f; --card-bg: #1c2030; --text: #e8e8ec; --muted: #a8adba;
+    --light-navy: #232840; --light-green: #17301f; --border: #34394a;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--text);
+    font-family: -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  .header { background: var(--navy); color:#fff; padding:28px 20px 24px; text-align:center; }
+  .header .logo { font-weight:700; letter-spacing:2px; font-size:14px; margin-bottom:10px; }
+  .header hr { border:none; border-top:2px solid var(--gold); width:140px; margin:10px auto 16px; }
+  .header h1 { margin:0 0 6px; font-size: clamp(20px,4vw,28px); }
+  .header .subtitle { color: var(--gold); font-weight:600; font-size:15px; margin-bottom:10px; }
+  .header .client { font-weight:700; font-size:17px; }
+  .container { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  .lead { text-align:center; color: var(--muted); max-width:640px; margin:0 auto 28px; font-size:14.5px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table { width:100%; border-collapse:collapse; min-width:560px; font-size:14px; table-layout:fixed; }
+  @media (max-width: 600px) { table.focus-table { min-width:0; } table {  font-size:12.5px; } thead th { font-size:12px; padding:10px 6px; } tbody td, tbody th { padding:8px 6px; overflow-wrap:anywhere; } }
+  table.main { min-width:640px; }
+  table.main th:nth-child(1), table.main td:nth-child(1) { width: 28%; }
+  table.main th:nth-child(n+2), table.main td:nth-child(n+2) { width: 24%; }
+  thead th.cur { background:#5A6075; }
+  td.cur-col { color: var(--muted); }
+  tbody tr.section th { background: var(--navy); color:#fff; text-align:left; font-size:13px; letter-spacing:0.5px; }
+  .up { color: var(--green); font-weight:700; }
+  .down { color:#B3261E; font-weight:700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .down { color:#F2B8B5; } :root:not([data-theme="light"]) .up { color:#7FD19B; } }
+  :root[data-theme="dark"] .down { color:#F2B8B5; } :root[data-theme="dark"] .up { color:#7FD19B; }
+
+  thead th { background: var(--navy); color:#fff; padding:12px 10px; text-align:center; font-size:13.5px; }
+  thead th:first-child { text-align:left; }
+  thead th.reco { background: var(--green); }
+  tbody td, tbody th { padding:10px 10px; border-bottom:1px solid var(--border); text-align:center; vertical-align:middle; }
+  tbody th { text-align:left; font-weight:600; background: var(--card-bg); }
+  tbody tr.diff td, tbody tr.diff th { background: var(--light-green); font-weight:600; }
+  td.reco-col { border-left:2px solid var(--navy); }
+  .price { font-weight:700; color: var(--navy); }
+  .footnote { font-size:12px; color: var(--muted); margin-top:10px; text-align:center; }
+  .reco-card { margin:32px 0 24px; border:1.5px solid var(--gold); border-radius:10px;
+    padding:18px 20px; display:flex; gap:16px; align-items:center; background: var(--card-bg); }
+  .reco-badge { flex:0 0 auto; width:44px; height:44px; border-radius:8px; background: var(--green);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700; }
+  .reco-body .tag { color: var(--green); font-weight:700; font-size:12px; letter-spacing:0.5px; margin-bottom:4px; }
+  .reco-body .formule { font-weight:700; color: var(--text); font-size:15.5px; margin-bottom:4px; }
+  .reco-body .price-line { font-weight:700; color: var(--navy); font-size:17px; }
+  .why h2 { font-size:16px; margin-bottom:10px; }
+  .why ul { padding-left:18px; margin:0 0 16px; }
+  .why li { margin-bottom:8px; font-size:14.5px; }
+  .focus { margin-top:32px; }
+  .focus h2 { font-size:16px; margin-bottom:6px; }
+  .focus p { font-size:14.5px; color: var(--muted); margin:0 0 12px; }
+  .focus-table th:nth-child(1), .focus-table td:nth-child(1) { width:40%; }
+  .focus-table th:nth-child(2), .focus-table td:nth-child(2),
+  .focus-table th:nth-child(3), .focus-table td:nth-child(3) { width:30%; }
+  td.focus-reco { background: var(--light-green); }
+  .docs h2 { font-size:16px; margin-bottom:10px; }
+  .docs ul { padding-left:18px; margin:0 0 16px; }
+  .docs li { margin-bottom:6px; font-size:14.5px; }
+  .docs a { color: var(--navy); font-weight:600; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .docs a { color: var(--gold); } }
+  .contact { margin-top:36px; padding-top:20px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color: var(--muted); }
+  .contact strong { color: var(--text); }
+  td.better { background: var(--light-green); }
+  .criteria { margin:0 0 26px; border-left:4px solid var(--gold); background: var(--light-navy); border-radius:6px; padding:14px 18px; }
+  .criteria h2 { font-size:15px; margin:0 0 8px; color: var(--text); }
+  .criteria ul { padding-left:18px; margin:0; }
+  .criteria li { font-size:14px; margin-bottom:6px; }
+  table.cmp { min-width:0; }
+  table.cmp th:nth-child(1), table.cmp td:nth-child(1) { width:40%; }
+  table.cmp th:nth-child(n+2), table.cmp td:nth-child(n+2) { width:30%; }
+  @media (max-width: 600px) { .container { padding-left:14px; padding-right:14px; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .price-line { color: var(--gold) !important; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">GIROSE PATRIMOINE</div>
+    <hr>
+    <h1>Votre proposition de complémentaire santé</h1>
+    <div class="subtitle">APICIL API Santé – Équilibre 1 + Pack confort</div>
+  </div>
+  <div class="container">
+    <p class="lead">Nous comparons la proposition Macif que vous nous avez transmise et le contrat que nous vous recommandons, au regard de votre priorité : l'ostéopathie.</p>
+
+    <div class="criteria">
+      <h2>Nos critères de sélection, pour votre sécurité</h2>
+      <ul>
+        <li><b>Aucun délai d'attente</b> : l'ostéopathie est remboursée dès la date d'effet.</li>
+        <li><b>Un contrat responsable, conforme au 100 % Santé</b> : un imprévu, comme une dent cassée, peut être pris en charge sans reste à charge dans le panier 100 % Santé.</li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>Garantie</th><th class="cur">Macif Essentielle<br><span style="font-weight:400;">votre proposition</span></th><th class="reco">APICIL Équilibre 1 + Pack confort<br><span style="font-weight:400;">recommandée</span></th></tr></thead>
+        <tbody>
+<tr class="section"><th colspan="3">COTISATION</th></tr>
+<tr><th>Cotisation mensuelle TTC</th><td class="cur-col"><b>42,24 €</b></td><td class="reco-col"><b>47,74 €</b><br>association incluse</td></tr>
+<tr><th>Cotisation annuelle</th><td class="cur-col">506,91 €</td><td class="reco-col">572,88 €<br>soit + 65,97 €/an</td></tr>
+<tr><th>Délai d'attente</th><td class="cur-col">Aucun</td><td class="reco-col">Aucun</td></tr>
+<tr class="section"><th colspan="3">MÉDECINES DOUCES ET PRÉVENTION</th></tr>
+<tr><th>Ostéopathe, acupuncteur, psychologue, diététicien… (toutes spécialités confondues)</th><td class="cur-col">25 €/séance<br>2 séances/an</td><td class="reco-col better"><b>30 €/séance<br>5 séances/an</b></td></tr>
+<tr><th>Remboursement maximal par an</th><td class="cur-col">50 €</td><td class="reco-col better"><b>150 €</b></td></tr>
+<tr><th>Pharmacie non remboursée</th><td class="cur-col">30 €/an<br>(dont vaccins, contraception, homéopathie)</td><td class="reco-col">40 €/an<br>(vaccins et contraception prescrits)</td></tr>
+<tr class="section"><th colspan="3">HOSPITALISATION</th></tr>
+<tr><th>Frais de séjour (secteur conventionné), forfait journalier, forfait urgences</th><td class="cur-col">Pris en charge</td><td class="reco-col">Pris en charge</td></tr>
+<tr><th>Honoraires – médecin OPTAM</th><td class="cur-col">125 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Honoraires – médecin non OPTAM</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Chambre particulière</th><td class="cur-col">30 €/nuit<br>10 €/jour en ambulatoire</td><td class="reco-col">Non couverte</td></tr>
+<tr class="section"><th colspan="3">SOINS COURANTS</th></tr>
+<tr><th>Consultations – médecin OPTAM</th><td class="cur-col">125 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Consultations – médecin non OPTAM</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Analyses, kiné, infirmier</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Médicaments remboursés</th><td class="cur-col">100 %</td><td class="reco-col">100 %<br>(service médical rendu majeur ou important)</td></tr>
+<tr class="section"><th colspan="3">DENTAIRE, OPTIQUE ET AIDES AUDITIVES</th></tr>
+<tr><th>Soins dentaires (dont détartrage)</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td></tr>
+<tr><th>Équipements 100 % Santé</th><td class="cur-col">Pris en charge intégralement</td><td class="reco-col">Pris en charge intégralement</td></tr>
+<tr><th>Prothèses dentaires, lunettes et aides auditives hors 100 % Santé</th><td class="cur-col">100 %</td><td class="reco-col">100 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Pourcentages exprimés en % de la base de remboursement de la Sécurité sociale, remboursement de la Sécurité sociale inclus, dans le respect du parcours de soins. Les cases en vert signalent les garanties supérieures à celles de la proposition Macif. OPTAM : médecins adhérents à l'OPTAM ou l'OPTAM-ACO. Garanties Macif en vigueur au 01/06/2026. Détail, limites et exclusions dans les conditions générales.</p>
+
+    <div class="reco-card">
+      <div class="reco-badge">&#10003;</div>
+      <div class="reco-body">
+        <div class="tag">SOLUTION RECOMMANDÉE</div>
+        <div class="formule">APICIL Mutuelle — API Santé Équilibre 1 + Pack confort Jeune Famille 1</div>
+        <div class="price-line">47,74 € TTC/mois, association incluse</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <h2>Pourquoi cette formule</h2>
+      <ul>
+        <li><b>Trois fois plus pour l'ostéopathie</b> : jusqu'à 150 € par an, contre 50 € avec la Macif.</li>
+        <li><b>Une couverture immédiate</b>, sans délai d'attente.</li>
+        <li><b>Une protection en cas d'imprévu</b> : paniers 100 % Santé pris en charge intégralement en dentaire, optique et audition.</li>
+        <li><b>Rentable à partir de 4 séances par an</b>, pour des séances à 30 € ou plus : le remboursement supplémentaire dépasse alors l'écart de cotisation.</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <h2>À savoir avant de choisir</h2>
+      <ul>
+        <li><b>Les dépassements d'honoraires ne sont pas couverts.</b> En cas d'opération avec dépassements, notamment en clinique, ceux du chirurgien et de l'anesthésiste restent entièrement à votre charge. Privilégiez l'hôpital public ou un praticien de secteur 1, et demandez un devis avant toute opération programmée.</li>
+        <li><b>La chambre particulière n'est pas couverte.</b></li>
+        <li><b>La facture de l'ostéopathe</b> doit comporter son cachet et son numéro ADELI ou RPPS.</li>
+      </ul>
+    </div>
+
+    <div class="focus">
+      <h2>Un exemple en hospitalisation</h2>
+      <p>Honoraires du chirurgien pour une opération de la cataracte (exemples publiés par les deux assureurs, sans valeur contractuelle).</p>
+      <div class="table-wrap">
+        <table class="focus-table" style="min-width:0">
+          <thead><tr><th>Reste à votre charge</th><th class="cur">Macif</th><th class="reco">APICIL</th></tr></thead>
+          <tbody>
+            <tr><th>Chirurgien OPTAM (443 €)</th><td>103,37 €</td><td>171,30 €</td></tr>
+            <tr><th>Chirurgien non OPTAM (486 €)</th><td>214,30 €</td><td>214,30 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="docs" style="margin-top:32px">
+      <h2>Pour consulter le détail</h2>
+      <ul>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/IPID_Sante_APICIL_API_Sante_Equilibre.pdf">Document d'information (IPID) API Santé Équilibre</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/CG_Sante_APICIL_API_Sante_M-047.pdf">Conditions générales API Santé</a></li>
+        <li><a href="https://girose-patrimoine.github.io/formulaires/girose-patrimoine-entree-en-relation-2026.pdf">Notre document d'entrée en relation</a></li>
+      </ul>
+    </div>
+    <div class="contact">
+      La fiche d'information et de conseil complète vous a été transmise en pièce jointe.<br>
+      <strong>GIROSE PATRIMOINE</strong> — Alexandre Gravier · 06 70 35 40 53 · gravier@girose-patrimoine.fr<br>
+      13 Rue Henri Regnault, 92210 Saint-Cloud — ORIAS n°22003796
+    </div>
+  </div>
+</body>
+</html>
